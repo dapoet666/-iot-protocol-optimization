@@ -20,7 +20,7 @@ class LinuxRouter(Node):
 
 
 class IoTWanTopo(Topo):
-    """Topology: h1..hN -> s1 -> hg -> r1 -> server."""
+    """Topology: h1..hN + att -> s1 -> hg -> r1 -> server."""
 
     def build(self, n_sensors=20):
         if not (10 <= n_sensors <= 100):
@@ -31,7 +31,7 @@ class IoTWanTopo(Topo):
         r1 = self.addHost("r1", cls=LinuxRouter, ip="10.0.2.2/24")
         server = self.addHost("server", ip="10.0.3.2/24", defaultRoute="via 10.0.3.1")
 
-        # Cảm biến h1..hN nối vào switch s1
+        # Cảm biến h1..hN nối vào switch s1 (10.0.1.2 .. 10.0.1.101)
         for i in range(1, n_sensors + 1):
             h = self.addHost(
                 f"h{i}",
@@ -39,6 +39,14 @@ class IoTWanTopo(Topo):
                 defaultRoute="via 10.0.1.1",
             )
             self.addLink(h, s1)
+
+        # Host tấn công att nối vào switch s1 (cùng subnet LAN 10.0.1.0/24)
+        att = self.addHost(
+            "att",
+            ip="10.0.1.200/24",
+            defaultRoute="via 10.0.1.1",
+        )
+        self.addLink(att, s1)
 
         # s1 -> hg
         self.addLink(
