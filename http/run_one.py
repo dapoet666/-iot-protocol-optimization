@@ -28,21 +28,45 @@ def load_topology_class(topo_file: Path):
     return module.IoTWanTopo
 
 
-def wait_for_tcp(node: Any, port: int, timeout: float = 10.0) -> None:
-    
+def wait_for_tcp(
+    node: Any,
+    port: int,
+    timeout: float = 10.0,
+    tls_ca_cert: Path | None = None,
+) -> None:
+    """Wait for HTTP TCP readiness or perform a verified HTTPS health check."""
     deadline = time.monotonic() + timeout
+    last_output = ""
     while time.monotonic() < deadline:
-        # Run the check inside the server's network namespace.
-        marker_code = (
-            "import socket; s=socket.socket(); s.settimeout(0.4); "
-            f"r=s.connect_ex(('127.0.0.1',{port})); s.close(); "
-            "print('READY' if r == 0 else 'WAIT')"
-        )
+        if tls_ca_cert is None:
+            marker_code = (
+                "import socket; s=socket.socket(); s.settimeout(0.4); "
+                f"r=s.connect_ex(('127.0.0.1',{port})); s.close(); "
+                "print('READY' if r == 0 else 'WAIT')"
+            )
+        else:
+            # Complete a real TLS handshake and verify the certificate. The
+            # supplied certificate includes 127.0.0.1 in its subjectAltName.
+            ca_literal = repr(str(tls_ca_cert))
+            marker_code = (
+                "import http.client,ssl; "
+                f"ctx=ssl.create_default_context(cafile={ca_literal}); "
+                "ctx.verify_flags &= ~getattr(ssl,'VERIFY_X509_STRICT',0); "
+                "ctx.verify_mode=ssl.CERT_REQUIRED; ctx.check_hostname=True; "
+                f"c=http.client.HTTPSConnection('127.0.0.1',{port},context=ctx,timeout=0.8); "
+                "c.request('GET','/health'); r=c.getresponse(); r.read(); "
+                "print('READY' if r.status == 200 else 'WAIT'); c.close()"
+            )
         output = node.cmd(f"python3 -c {shlex.quote(marker_code)}")
+        last_output = output.strip()
         if "READY" in output:
             return
         time.sleep(0.2)
-    raise TimeoutError(f"HTTP server did not listen on port {port} within {timeout}s")
+    service = "HTTPS" if tls_ca_cert is not None else "HTTP"
+    detail = f"; last readiness probe: {last_output[-500:]}" if last_output else ""
+    raise TimeoutError(
+        f"{service} server did not become ready on port {port} within {timeout}s{detail}"
+    )
 
 
 def stop_process(proc: Any | None, name: str, timeout: float = 5.0) -> None:
@@ -62,7 +86,7 @@ def stop_process(proc: Any | None, name: str, timeout: float = 5.0) -> None:
 
 def parse_args() -> argparse.Namespace:
     project_dir = Path(__file__).resolve().parent
-    parser = argparse.ArgumentParser(description="Run one HTTP experiment on Mininet")
+    parser = argparse.ArgumentParser(description="Run one HTTP/HTTPS experiment on Mininet")
     parser.add_argument("--topo-file", type=Path, default=project_dir / "topo.py")
     parser.add_argument("--sensor-script", type=Path, default=project_dir / "sensor.py")
     parser.add_argument("--server-script", type=Path, default=project_dir / "http_server.py")
@@ -73,7 +97,19 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--duration", type=float, default=60.0)
     parser.add_argument("--interval", type=float, default=1.0)
     parser.add_argument("--udp-port", type=int, default=5000)
-    parser.add_argument("--http-port", type=int, default=8080)
+    parser.add_argument("--http-port", type=int, default=8080,
+                        help="Server TCP port for HTTP or HTTPS")
+    parser.add_argument("--scheme", choices=("http", "https"), default="http",
+                        help="Use plain HTTP or HTTPS with certificate verification")
+    parser.add_argument("--server-cert", type=Path,
+                        default=project_dir / "certs" / "server.crt",
+                        help="Server certificate PEM (HTTPS only)")
+    parser.add_argument("--server-key", type=Path,
+                        default=project_dir / "certs" / "server.key",
+                        help="Server private key PEM (HTTPS only; do not commit publicly)")
+    parser.add_argument("--ca-cert", type=Path,
+                        default=project_dir / "certs" / "ca.crt",
+                        help="CA certificate PEM used by the HTTPS adapter")
     parser.add_argument("--mode", choices=("keep-alive", "new"), default="keep-alive")
     parser.add_argument("--jitter", action="store_true")
     parser.add_argument("--capture-interface", default="r1-eth0")
@@ -96,7 +132,19 @@ def main() -> int:
     if abs(ratio - round(ratio)) > 1e-9:
         raise SystemExit("--duration must be an integer multiple of --interval")
     if not 1 <= args.udp_port <= 65535 or not 1 <= args.http_port <= 65535:
-        raise SystemExit("UDP and HTTP ports must be between 1 and 65535")
+        raise SystemExit("UDP and HTTP/HTTPS ports must be between 1 and 65535")
+
+    server_cert = args.server_cert.resolve()
+    server_key = args.server_key.resolve()
+    ca_cert = args.ca_cert.resolve()
+    if args.scheme == "https":
+        for cert_path, label in (
+            (server_cert, "server certificate"),
+            (server_key, "server private key"),
+            (ca_cert, "CA certificate"),
+        ):
+            if not cert_path.is_file():
+                raise SystemExit(f"HTTPS {label} not found: {cert_path}")
 
     topo_file = args.topo_file.resolve()
     sensor_script = args.sensor_script.resolve()
@@ -108,7 +156,7 @@ def main() -> int:
 
     if args.output_dir is None:
         stamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-        output_dir = Path("results") / args.scenario / f"http_{args.mode}_{stamp}"
+        output_dir = Path("results") / args.scenario / f"{args.scheme}_{args.mode}_{stamp}"
     else:
         output_dir = args.output_dir
     output_dir = output_dir.resolve()
@@ -154,6 +202,8 @@ def main() -> int:
         metadata = {
             "scenario": args.scenario,
             "protocol": "HTTP/1.1",
+            "scheme": args.scheme,
+            "tls_enabled": args.scheme == "https",
             "http_mode": args.mode,
             "n_sensors": args.n_sensors,
             "duration_seconds": args.duration,
@@ -163,6 +213,8 @@ def main() -> int:
             "udp_port": args.udp_port,
             "http_server": "10.0.3.2",
             "http_port": args.http_port,
+            "server_certificate": server_cert.name if args.scheme == "https" else "",
+            "ca_certificate": ca_cert.name if args.scheme == "https" else "",
             "jitter": args.jitter,
             "capture_interface": args.capture_interface,
             "note": "K1 good network; WAN shaping is not configured by this initial run_one.py",
@@ -172,13 +224,28 @@ def main() -> int:
         )
 
         server_log = open(output_dir / "server.log", "w", encoding="utf-8")
+        server_cmd = [
+            sys.executable, str(server_script),
+            "--host", "0.0.0.0",
+            "--port", str(args.http_port),
+            "--log", str(output_dir / "receive.csv"),
+        ]
+        if args.scheme == "https":
+            server_cmd.extend([
+                "--tls",
+                "--certfile", str(server_cert),
+                "--keyfile", str(server_key),
+            ])
         server_proc = server_node.popen(
-            [sys.executable, str(server_script), "--host", "0.0.0.0",
-             "--port", str(args.http_port), "--log", str(output_dir / "receive.csv")],
+            server_cmd,
             stdout=server_log,
             stderr=subprocess.STDOUT,
         )
-        wait_for_tcp(server_node, args.http_port)
+        wait_for_tcp(
+            server_node,
+            args.http_port,
+            tls_ca_cert=ca_cert if args.scheme == "https" else None,
+        )
         if server_proc.poll() is not None:
             raise RuntimeError("HTTP server exited during startup; inspect server.log")
 
@@ -196,12 +263,19 @@ def main() -> int:
 
         adapter_log = open(output_dir / "adapter-process.log", "w", encoding="utf-8")
         ready_file = output_dir / "adapter.ready"
+        adapter_cmd = [
+            sys.executable, str(adapter_script),
+            "--udp-host", "0.0.0.0", "--udp-port", str(args.udp_port),
+            "--server-host", "10.0.3.2", "--server-port", str(args.http_port),
+            "--scheme", args.scheme,
+            "--mode", args.mode,
+            "--log", str(output_dir / "adapter.csv"),
+            "--ready-file", str(ready_file),
+        ]
+        if args.scheme == "https":
+            adapter_cmd.extend(["--ca-cert", str(ca_cert)])
         adapter_proc = gateway.popen(
-            [sys.executable, str(adapter_script),
-             "--udp-host", "0.0.0.0", "--udp-port", str(args.udp_port),
-             "--server-host", "10.0.3.2", "--server-port", str(args.http_port),
-             "--mode", args.mode, "--log", str(output_dir / "adapter.csv"),
-             "--ready-file", str(ready_file)],
+            adapter_cmd,
             stdout=adapter_log,
             stderr=subprocess.STDOUT,
         )
@@ -292,3 +366,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
