@@ -34,7 +34,7 @@ def wait_for_tcp(
     timeout: float = 10.0,
     tls_ca_cert: Path | None = None,
 ) -> None:
-    """Wait for HTTP TCP readiness or perform a verified HTTPS health check."""
+    
     deadline = time.monotonic() + timeout
     last_output = ""
     while time.monotonic() < deadline:
