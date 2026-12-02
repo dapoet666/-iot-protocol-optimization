@@ -69,6 +69,64 @@ def wait_for_tcp(
     )
 
 
+def run_tc(node: Any, tc_args: list[str], check: bool = True,
+            quiet_err: bool = False) -> None:
+    
+    stdout, stderr, return_code = node.pexec("tc", *tc_args)
+    if return_code != 0 and check:
+        if isinstance(stderr, bytes):
+            stderr = stderr.decode(errors="replace")
+        detail = "" if quiet_err else f": {str(stderr).strip()}"
+        raise RuntimeError(f"tc {' '.join(tc_args)} failed on {node.name}{detail}")
+
+
+def clear_iface(node: Any, iface: str) -> None:
+    
+    run_tc(node, ["qdisc", "del", "dev", iface, "root"],
+           check=False, quiet_err=True)
+
+
+def apply_iface(node: Any, iface: str, delay_ms: float,
+                loss_pct: float, rate: str | None) -> None:
+    
+    clear_iface(node, iface)
+
+    netem_cmd = ["netem", "delay", f"{delay_ms:g}ms"]
+    if loss_pct > 0:
+        netem_cmd.extend(["loss", f"{loss_pct:g}%"])
+
+    if rate:
+        burst = "4kbit" if rate.lower().startswith("64k") else "32kbit"
+        latency = "1000ms" if rate.lower().startswith("64k") else "400ms"
+        run_tc(node, ["qdisc", "add", "dev", iface, "root", "handle", "1:",
+                      "tbf", "rate", rate, "burst", burst, "latency", latency])
+        run_tc(node, ["qdisc", "add", "dev", iface, "parent", "1:1",
+                      "handle", "10:", *netem_cmd])
+    else:
+        run_tc(node, ["qdisc", "add", "dev", iface, "root", "handle", "10:",
+                      *netem_cmd])
+
+
+def configure_wan(gateway: Any, router: Any, scenario: str,
+                  rtt_ms: float, loss_pct: float, rate: str | None) -> None:
+    
+    if scenario == "K1":
+        clear_iface(gateway, "hg-eth1")
+        clear_iface(router, "r1-eth0")
+        print("WAN: K1 baseline; custom qdisc cleared on hg-eth1 and r1-eth0.")
+        return
+
+    # apply_iface() first removes any previous root qdisc on each interface.
+    delay_one_way = rtt_ms / 2.0
+    apply_iface(gateway, "hg-eth1", delay_one_way, loss_pct, rate)
+    apply_iface(router, "r1-eth0", delay_one_way, loss_pct, rate)
+    print(
+        f"WAN: hg-eth1 <-> r1-eth0 | RTT={rtt_ms:g}ms "
+        f"({delay_one_way:g}ms each way) | loss={loss_pct:g}% | "
+        f"rate={rate or 'unlimited'}"
+    )
+
+
 def stop_process(proc: Any | None, name: str, timeout: float = 5.0) -> None:
     if proc is None:
         return
@@ -91,8 +149,14 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--sensor-script", type=Path, default=project_dir / "sensor.py")
     parser.add_argument("--server-script", type=Path, default=project_dir / "http_server.py")
     parser.add_argument("--adapter-script", type=Path, default=project_dir / "http_adapter.py")
-    parser.add_argument("--scenario", choices=("K1",), default="K1",
-                        help="This version automates K1 only; K2 needs wan.py integration")
+    parser.add_argument("--scenario", choices=("K1", "K2"), default="K1",
+                        help="K1: good network; K2: packet-loss experiment")
+    parser.add_argument("--loss", type=float, default=None,
+                        help="K2 loss percentage; choose one of 0, 5, 10, 20")
+    parser.add_argument("--rtt", type=float, default=0.0,
+                        help="WAN round-trip delay in ms; each direction gets RTT/2")
+    parser.add_argument("--rate", type=str, default=None,
+                        help="Optional WAN rate limit, e.g. 10mbit or 64kbit")
     parser.add_argument("--n-sensors", type=int, default=20)
     parser.add_argument("--duration", type=float, default=60.0)
     parser.add_argument("--interval", type=float, default=1.0)
@@ -114,7 +178,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--jitter", action="store_true")
     parser.add_argument("--capture-interface", default="r1-eth0")
     parser.add_argument("--output-dir", type=Path, default=None,
-                        help="Output directory; default results/K1/<timestamp>")
+                        help="Output directory; default results/<scenario>/<run-label>")
     return parser.parse_args()
 
 
@@ -133,6 +197,21 @@ def main() -> int:
         raise SystemExit("--duration must be an integer multiple of --interval")
     if not 1 <= args.udp_port <= 65535 or not 1 <= args.http_port <= 65535:
         raise SystemExit("UDP and HTTP/HTTPS ports must be between 1 and 65535")
+    if args.rtt < 0:
+        raise SystemExit("--rtt must be >= 0")
+
+    if args.scenario == "K2":
+        if args.loss is None:
+            raise SystemExit("K2 requires --loss 0, 5, 10, or 20")
+        if not any(abs(args.loss - allowed) < 1e-9 for allowed in (0, 5, 10, 20)):
+            raise SystemExit("For K2, --loss must be one of: 0, 5, 10, 20")
+        loss_pct = float(args.loss)
+    else:
+        if args.loss not in (None, 0, 0.0):
+            raise SystemExit("K1 is the good-network baseline; do not set non-zero --loss")
+        if args.rtt != 0 or args.rate:
+            raise SystemExit("K1 baseline does not accept --rtt or --rate")
+        loss_pct = 0.0
 
     server_cert = args.server_cert.resolve()
     server_key = args.server_key.resolve()
@@ -156,7 +235,11 @@ def main() -> int:
 
     if args.output_dir is None:
         stamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-        output_dir = Path("results") / args.scenario / f"{args.scheme}_{args.mode}_{stamp}"
+        if args.scenario == "K2":
+            run_label = f"loss_{loss_pct:g}pct_{args.scheme}_{args.mode}_{stamp}"
+        else:
+            run_label = f"{args.scheme}_{args.mode}_{stamp}"
+        output_dir = Path("results") / args.scenario / run_label
     else:
         output_dir = args.output_dir
     output_dir = output_dir.resolve()
@@ -198,7 +281,9 @@ def main() -> int:
         gateway.cmd("ip route replace 10.0.3.0/24 via 10.0.2.2")
         router.cmd("ip route replace 10.0.1.0/24 via 10.0.2.1")
 
-        # This version is K1: no netem/tbf impairment is applied here.
+        # Configure the WAN before starting services and sending sensor traffic.
+        configure_wan(gateway, router, args.scenario, args.rtt, loss_pct, args.rate)
+
         metadata = {
             "scenario": args.scenario,
             "protocol": "HTTP/1.1",
@@ -217,7 +302,14 @@ def main() -> int:
             "ca_certificate": ca_cert.name if args.scheme == "https" else "",
             "jitter": args.jitter,
             "capture_interface": args.capture_interface,
-            "note": "K1 good network; WAN shaping is not configured by this initial run_one.py",
+            "wan": {
+                "interfaces": {"gateway": "hg-eth1", "router": "r1-eth0"},
+                "rtt_ms": args.rtt if args.scenario == "K2" else 0.0,
+                "delay_one_way_ms": args.rtt / 2.0 if args.scenario == "K2" else 0.0,
+                "loss_percent_each_direction": loss_pct,
+                "rate_limit": args.rate,
+                "qdisc_applied": args.scenario == "K2",
+            },
         }
         (output_dir / "metadata.json").write_text(
             json.dumps(metadata, indent=2, ensure_ascii=False), encoding="utf-8"
@@ -354,6 +446,13 @@ def main() -> int:
                 except Exception:
                     pass
         if net is not None:
+            # Always remove WAN qdiscs, including after an exception, so the next
+            # experiment starts from a clean network configuration.
+            try:
+                clear_iface(net.get("hg"), "hg-eth1")
+                clear_iface(net.get("r1"), "r1-eth0")
+            except Exception as exc:
+                print(f"WARNING: WAN qdisc cleanup failed: {exc}", file=sys.stderr)
             try:
                 net.stop()
             except Exception as exc:
@@ -366,4 +465,5 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
 
