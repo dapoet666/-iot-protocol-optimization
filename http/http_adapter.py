@@ -6,6 +6,7 @@ import http.client
 import os
 import signal
 import socket
+import ssl
 import struct
 import sys
 import threading
@@ -22,16 +23,38 @@ class Adapter:
         self.stop_event = threading.Event()
         self.log_lock = threading.Lock()
         self.http_connection: http.client.HTTPConnection | None = None
+        self.ssl_context: ssl.SSLContext | None = None
+        if self.args.scheme == "https":
+            # Keep CA-chain and hostname/IP verification enabled. The supplied
+            # lab CA lacks the Key Usage extension required by OpenSSL strict
+            # profile checks. Disable ONLY VERIFY_X509_STRICT so this legacy CA
+            # can be used; do not disable CERT_REQUIRED or check_hostname.
+            self.ssl_context = ssl.create_default_context(cafile=self.args.ca_cert)
+            strict_flag = getattr(ssl, "VERIFY_X509_STRICT", 0)
+            if strict_flag:
+                self.ssl_context.verify_flags &= ~strict_flag
+            self.ssl_context.verify_mode = ssl.CERT_REQUIRED
+            self.ssl_context.check_hostname = True
         self.log_file = None
         self.log_writer = None
 
-    def _get_keepalive_connection(self) -> http.client.HTTPConnection:
-        if self.http_connection is None:
-            self.http_connection = http.client.HTTPConnection(
+    def _new_connection(self) -> http.client.HTTPConnection:
+        if self.args.scheme == "https":
+            return http.client.HTTPSConnection(
                 self.args.server_host,
                 self.args.server_port,
                 timeout=self.args.timeout,
+                context=self.ssl_context,
             )
+        return http.client.HTTPConnection(
+            self.args.server_host,
+            self.args.server_port,
+            timeout=self.args.timeout,
+        )
+
+    def _get_keepalive_connection(self) -> http.client.HTTPConnection:
+        if self.http_connection is None:
+            self.http_connection = self._new_connection()
         return self.http_connection
 
     def _forward(self, payload: bytes) -> tuple[bool, int | None, str]:
@@ -39,11 +62,7 @@ class Adapter:
         owns_connection = self.args.mode == "new"
 
         if owns_connection:
-            connection = http.client.HTTPConnection(
-                self.args.server_host,
-                self.args.server_port,
-                timeout=self.args.timeout,
-            )
+            connection = self._new_connection()
         else:
             connection = self._get_keepalive_connection()
 
@@ -139,7 +158,7 @@ class Adapter:
 
         print(
             f"UDP adapter listening on {self.args.udp_host}:{self.args.udp_port}; "
-            f"forwarding to http://{self.args.server_host}:{self.args.server_port}"
+            f"forwarding to {self.args.scheme}://{self.args.server_host}:{self.args.server_port}"
             f"{self.args.path} using {self.args.mode}"
         )
 
@@ -198,7 +217,11 @@ def main() -> None:
     parser.add_argument("--udp-host", default="0.0.0.0", help="UDP bind address")
     parser.add_argument("--udp-port", type=int, default=5000, help="UDP listen port")
     parser.add_argument("--server-host", default="10.0.3.2", help="HTTP server IP/host")
-    parser.add_argument("--server-port", type=int, default=8080, help="HTTP server port")
+    parser.add_argument("--server-port", type=int, default=8080, help="HTTP/HTTPS server port")
+    parser.add_argument("--scheme", choices=("http", "https"), default="http",
+                        help="Use plain HTTP or verified HTTPS/TLS")
+    parser.add_argument("--ca-cert", default="",
+                        help="CA certificate PEM required when --scheme https")
     parser.add_argument("--path", default="/telemetry", help="HTTP POST path")
     parser.add_argument(
         "--mode", choices=("keep-alive", "new"), default="keep-alive",
@@ -214,8 +237,16 @@ def main() -> None:
             parser.error(f"--{name.replace('_', '-')} must be between 1 and 65535")
     if args.timeout <= 0:
         parser.error("--timeout must be positive")
+    if args.scheme == "https":
+        if not args.ca_cert:
+            parser.error("--scheme https requires --ca-cert")
+        if not os.path.isfile(args.ca_cert):
+            parser.error(f"CA certificate not found: {args.ca_cert}")
 
-    adapter = Adapter(args)
+    try:
+        adapter = Adapter(args)
+    except OSError as exc:
+        parser.error(f"Cannot initialize HTTP/TLS connection context: {exc}")
     signal.signal(signal.SIGINT, adapter.stop)
     if hasattr(signal, "SIGTERM"):
         signal.signal(signal.SIGTERM, adapter.stop)
@@ -227,4 +258,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
