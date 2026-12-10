@@ -284,6 +284,15 @@ def main() -> int:
         # Configure the WAN before starting services and sending sensor traffic.
         configure_wan(gateway, router, args.scenario, args.rtt, loss_pct, args.rate)
 
+        # Capture the *actually applied* WAN qdiscs for reproducibility.
+        # Metadata alone records targets rather than the running kernel config.
+        (output_dir / "qdisc_hg_start.txt").write_text(
+            gateway.cmd("tc -s qdisc show dev hg-eth1"), encoding="utf-8"
+        )
+        (output_dir / "qdisc_r1_start.txt").write_text(
+            router.cmd("tc -s qdisc show dev r1-eth0"), encoding="utf-8"
+        )
+
         metadata = {
             "scenario": args.scenario,
             "protocol": "HTTP/1.1",
