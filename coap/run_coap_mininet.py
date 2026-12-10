@@ -20,7 +20,9 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+sys.path.insert(0, ROOT)
 
 SERVER_IP, GW_IP = "10.0.3.2", "10.0.1.1"
 
@@ -44,7 +46,7 @@ def main():
 
     from mininet.net import Mininet
     from mininet.log import setLogLevel
-    from topo import IoTWanTopo
+    from topology.topo import IoTWanTopo
 
     phases = [(float(p.split(":")[0]), p.split(":")[1]) for p in a.phases]
     total = sum(d for d, _ in phases)
@@ -57,8 +59,8 @@ def main():
     net.start()
     try:
         hg, r1, server = net.get("hg"), net.get("r1"), net.get("server")
-        hg.cmd("ip route add 10.0.3.0/24 via 10.0.2.2")
-        r1.cmd("ip route add 10.0.1.0/24 via 10.0.2.1")
+        hg.cmd("ip route replace 10.0.3.0/24 via 10.0.2.2")
+        r1.cmd("ip route replace 10.0.1.0/24 via 10.0.2.1")
 
         def netem(loss):
             base = f"netem delay {a.delay_ms}ms loss {loss}%"
