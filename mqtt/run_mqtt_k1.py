@@ -109,7 +109,14 @@ def experiment(args, qos, repeat):
         for i, sensor in enumerate(sensors, 1):
             if sensor.wait(timeout=args.duration + 40) != 0:
                 raise RuntimeError(f"Sensor h{i} failed")
+        # Allow in-flight MQTT traffic to settle, then freeze the subscriber CSV.
+        # Counting while the subscriber writes can undercount late arrivals in summary.json.
+        stop(gateway)
         time.sleep(2)
+        stop(subscriber)
+        if subscriber.returncode not in (0, -15):
+            raise RuntimeError(f"MQTT subscriber exited abnormally: {subscriber.returncode}")
+        stop(capture)
         sent = set()
         for f in output.glob("sensor_h*.csv"):
             sent.update((int(r["sensor_id"]), int(r["seq"])) for r in read_csv(f))
