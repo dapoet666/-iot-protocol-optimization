@@ -111,10 +111,10 @@ def configure_wan(gateway: Any, router: Any, scenario: str,
                   rtt_ms: float, loss_pct: float, rate: str | None) -> None:
     
     if scenario == "K1":
-        clear_iface(gateway, "hg-eth1")
-        clear_iface(router, "r1-eth0")
-        print("WAN: K1 baseline; custom qdisc cleared on hg-eth1 and r1-eth0.")
-        return
+        # Match Group 11 MQTT/CoAP K1: 20ms target RTT, 10Mbps, 0% loss.
+        # The original HTTP script cleared the qdisc entirely, unfairly giving
+        # HTTP a near-zero-delay/unlimited-bandwidth K1 baseline.
+        rtt_ms, loss_pct, rate = 20.0, 0.0, "10mbit"
 
     # apply_iface() first removes any previous root qdisc on each interface.
     delay_one_way = rtt_ms / 2.0
@@ -284,6 +284,15 @@ def main() -> int:
         # Configure the WAN before starting services and sending sensor traffic.
         configure_wan(gateway, router, args.scenario, args.rtt, loss_pct, args.rate)
 
+        # Capture the *actually applied* WAN qdiscs for reproducibility.
+        # Metadata alone records targets rather than the running kernel config.
+        (output_dir / "qdisc_hg_start.txt").write_text(
+            gateway.cmd("tc -s qdisc show dev hg-eth1"), encoding="utf-8"
+        )
+        (output_dir / "qdisc_r1_start.txt").write_text(
+            router.cmd("tc -s qdisc show dev r1-eth0"), encoding="utf-8"
+        )
+
         metadata = {
             "scenario": args.scenario,
             "protocol": "HTTP/1.1",
@@ -304,11 +313,11 @@ def main() -> int:
             "capture_interface": args.capture_interface,
             "wan": {
                 "interfaces": {"gateway": "hg-eth1", "router": "r1-eth0"},
-                "rtt_ms": args.rtt if args.scenario == "K2" else 0.0,
-                "delay_one_way_ms": args.rtt / 2.0 if args.scenario == "K2" else 0.0,
+                "rtt_ms": args.rtt if args.scenario == "K2" else 20.0,
+                "delay_one_way_ms": args.rtt / 2.0 if args.scenario == "K2" else 10.0,
                 "loss_percent_each_direction": loss_pct,
-                "rate_limit": args.rate,
-                "qdisc_applied": args.scenario == "K2",
+                "rate_limit": args.rate if args.scenario == "K2" else "10mbit",
+                "qdisc_applied": True,
             },
         }
         (output_dir / "metadata.json").write_text(
