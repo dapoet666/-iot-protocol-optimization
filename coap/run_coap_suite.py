@@ -78,7 +78,7 @@ def main():
     index_path = base / "index.csv"
     fields = ["scenario","policy","loss_percent_each_direction","delay_each_direction_ms",
               "repeat","status","sent_unique","adapter_unique","received_unique",
-              "delivery_ratio","server_rows","pcap_bytes","directory","error"]
+              "delivery_ratio","server_rows","pcap_bytes","state_events","directory","error"]
     with index_path.open("a", encoding="utf-8", newline="") as out:
         writer = csv.DictWriter(out, fieldnames=fields)
         if index_path.stat().st_size == 0:
