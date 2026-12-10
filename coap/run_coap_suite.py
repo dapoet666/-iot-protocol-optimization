@@ -103,6 +103,12 @@ def main():
                     with (folder / "run.log").open("w", encoding="utf-8") as log:
                         subprocess.run(cmd, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=True)
                     info.update(audit_run(folder, args.sensors))
+                    if args.scenario == "K7" and policy.startswith("adaptive"):
+                        from export_state_csv import export
+                        state_events = export(folder)
+                        if state_events == 0:
+                            raise RuntimeError("No real adaptive gateway state events recorded")
+                        info["state_events"] = state_events
                     info["status"] = "OK"
                 except Exception as exc:
                     info["error"] = str(exc)
