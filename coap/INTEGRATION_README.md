@@ -7,6 +7,8 @@ This is an **isolated integration branch** based on `main`; the original `CoAP` 
 - `coap/tuan_anh/raw/`: all **10 uploaded original files**, including both distinctly named versions `coap_sim.py` and `coap_sim (1).py`. Kept verbatim; no data overwritten. Files `fig1_timeseries.csv`, `fig2_tradeoff.csv`, `fig3_beta.csv` contain *simulated*, not Mininet, measurements.
 - `coap/run_coap_suite.py`: new K1/K2/K7 batch runner which validates evidence and stops on failed runs.
 - `coap/tests/smoke_local.py`: standalone local UDP gateway/server smoke test.
+- `coap/export_state_csv.py`: exports real K7 gateway EWMA state observations to `state.csv`; suite invokes it for adaptive policies and fails if no events.
+- `.github/workflows/coap-smoke.yml`: GitHub Actions smoke check added; confirm that the repository actually executes the workflow before treating CI as passed.
 
 ## Static integration corrections
 1. `coap/run_coap_mininet.py`: finds the shared `topology/topo.py` and `sensor.py` from repository root; routes now use `ip route replace`.
