@@ -1,0 +1,27 @@
+name: CoAP local smoke test
+on:
+  pull_request:
+    paths:
+      - "coap/**"
+      - ".github/workflows/coap-smoke.yml"
+  push:
+    branches:
+      - integration/coap-k7-20261210
+    paths:
+      - "coap/**"
+      - ".github/workflows/coap-smoke.yml"
+
+jobs:
+  local-coap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile CoAP code
+        run: python -m compileall -q coap
+      - name: Run actual UDP loopback CoAP smoke test
+        run: python coap/tests/smoke_local.py
