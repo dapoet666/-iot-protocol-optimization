@@ -38,6 +38,20 @@ def verify(folder, n_sensors):
     size = (folder / "capture.pcap").stat().st_size
     if size <= 24:
         raise ValueError("Missing or header-only PCAP")
+    with (folder / "metadata.json").open(encoding="utf-8") as handle:
+        config = json.load(handle)
+    wan = config.get("wan", {})
+    expected_rtt = 20 if config.get("scenario") == "K1" else 100
+    if (wan.get("rtt_ms") != expected_rtt
+            or wan.get("rate_limit") != "10mbit"
+            or wan.get("qdisc_applied") is not True
+            or config.get("jitter") is not True):
+        raise ValueError("Invalid comparison configuration: expected 20/100ms RTT, "
+                         "10mbit, WAN qdisc applied, sensor jitter enabled")
+    for name in ("qdisc_hg_start.txt", "qdisc_r1_start.txt"):
+        qdisc = folder / name
+        if not qdisc.is_file() or not qdisc.read_text().strip():
+            raise ValueError(f"Missing WAN kernel qdisc evidence: {name}")
     sensors = sorted(folder.glob("sensor_h*.csv"))
     if len(sensors) != n_sensors:
         raise ValueError(f"Expected {n_sensors} sensor CSV logs, got {len(sensors)}")
@@ -49,6 +63,11 @@ def verify(folder, n_sensors):
                 if key in sent:
                     raise ValueError(f"Duplicate sensor key {key}")
                 sent.add(key)
+    expected_sent = n_sensors * round(
+        float(config["duration_seconds"]) / float(config["interval_seconds"])
+    )
+    if len(sent) != expected_sent:
+        raise ValueError(f"Partial sensor log: expected {expected_sent} unique sends, got {len(sent)}")
     with (folder / "receive.csv").open(newline="", encoding="utf-8") as f:
         r = list(csv.DictReader(f))
     received = {(int(row["sensor_id"]), int(row["seq"])) for row in r}
