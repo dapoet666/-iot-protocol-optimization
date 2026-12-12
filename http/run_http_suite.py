@@ -29,9 +29,10 @@ def configurations(scenario, mode):
             yield loss, connection
 
 
-def verify(folder, n_sensors):
+def verify(folder, n_sensors, loss, mode, scenario, min_baseline_delivery):
     required = ("metadata.json", "receive.csv", "adapter.csv", "capture.pcap",
-                "server.log", "adapter-process.log", "tcpdump.log")
+                "server.log", "adapter-process.log", "tcpdump.log",
+                "adapter-summary.json", "qdisc_hg_end.txt", "qdisc_r1_end.txt")
     missing = [name for name in required if not (folder / name).is_file()]
     if missing:
         raise ValueError("Missing real evidence: " + ", ".join(missing))
@@ -45,7 +46,14 @@ def verify(folder, n_sensors):
     if (wan.get("rtt_ms") != expected_rtt
             or wan.get("rate_limit") != "10mbit"
             or wan.get("qdisc_applied") is not True
-            or config.get("jitter") is not True):
+            or config.get("jitter") is not True
+            or config.get("scenario") != scenario
+            or config.get("http_mode") != mode
+            or wan.get("loss_percent_each_direction") != loss
+            or config.get("adapter_variant") != "bounded_parallel_v3"
+            or config.get("http_workers") != 8
+            or config.get("http_queue_size") != 4096
+            or config.get("receive_grace_seconds") != 2.0):
         raise ValueError("Invalid comparison configuration: expected 20/100ms RTT, "
                          "10mbit, WAN qdisc applied, sensor jitter enabled")
     for name in ("qdisc_hg_start.txt", "qdisc_r1_start.txt"):
@@ -76,8 +84,28 @@ def verify(folder, n_sensors):
     invalid = received - sent
     if invalid:
         raise ValueError(f"Unexpected server keys: {len(invalid)}")
+    cutoff = int(config["measurement_cutoff_epoch_ns"])
+    within = {(int(row["sensor_id"]), int(row["seq"])) for row in r
+              if int(row["recv_epoch_ns"]) <= cutoff}
+    diagnostics = json.loads((folder / "adapter-summary.json").read_text())
+    if diagnostics["started"] != diagnostics["completed"]:
+        raise ValueError("Adapter stopped with incomplete worker diagnostics")
+    if diagnostics["udp_received"] != (diagnostics["invalid"] +
+                                      diagnostics["enqueued"] + diagnostics["queue_full"]):
+        raise ValueError("Inconsistent adapter input counters")
+    if diagnostics["enqueued"] != diagnostics["started"] + diagnostics["abandoned_at_cutoff"]:
+        raise ValueError("Inconsistent adapter queue counters")
+    if diagnostics["success"] + diagnostics["failed"] != diagnostics["completed"]:
+        raise ValueError("Inconsistent adapter completion counters")
+    ratio = len(within) / len(sent)
     return {"sent_unique": len(sent), "received_unique": len(received),
             "delivery_ratio": len(received) / len(sent),
+            "received_by_cutoff": len(within), "delivery_by_cutoff": ratio,
+            "baseline_warning": bool(loss == 0 and min_baseline_delivery is not None
+                                     and ratio < min_baseline_delivery),
+            "adapter_udp_received": diagnostics["udp_received"],
+            "adapter_queue_full": diagnostics["queue_full"],
+            "adapter_abandoned": diagnostics["abandoned_at_cutoff"],
             "duplicate_receive_rows": len(r) - len(received),
             "pcap_bytes": size}
 
@@ -89,7 +117,11 @@ def main():
     ap.add_argument("--repeats", type=int, default=1)
     ap.add_argument("--sensors", type=int, default=20)
     ap.add_argument("--output", type=Path, default=ROOT / "results" / "http")
+    ap.add_argument("--min-baseline-delivery", type=float, default=None,
+                    help="Optional smoke-only zero-loss diagnostic threshold (0..1)")
     args = ap.parse_args()
+    if args.min_baseline_delivery is not None and not 0 <= args.min_baseline_delivery <= 1:
+        ap.error("--min-baseline-delivery must be in [0, 1]")
     if not hasattr(os, "geteuid") or os.geteuid() != 0:
         ap.error("Run as root on Ubuntu with Mininet (sudo)")
     if args.repeats < 1 or not 10 <= args.sensors <= 100:
@@ -100,7 +132,9 @@ def main():
     index = root / "index.csv"
     fields = ["scenario", "mode", "loss_percent_each_direction", "repeat",
               "status", "sent_unique", "received_unique", "delivery_ratio",
-              "duplicate_receive_rows", "pcap_bytes", "directory", "error"]
+              "duplicate_receive_rows", "pcap_bytes", "directory", "error",
+              "received_by_cutoff", "delivery_by_cutoff", "baseline_warning",
+              "adapter_udp_received", "adapter_queue_full", "adapter_abandoned"]
     with index.open("a", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(file, fieldnames=fields)
         if index.stat().st_size == 0:
@@ -126,11 +160,14 @@ def main():
                     with (directory / "run.log").open("w", encoding="utf-8") as log:
                         subprocess.run(command, cwd=ROOT, stdout=log,
                                        stderr=subprocess.STDOUT, check=True)
-                    meta.update(verify(directory, args.sensors))
+                    meta.update(verify(directory, args.sensors, loss, mode, args.scenario,
+                                       args.min_baseline_delivery))
                     with (directory / "analysis.log").open("w", encoding="utf-8") as log:
                         subprocess.run([sys.executable, str(ANALYZE),
                                         "--run-dir", str(directory), "--no-plots"],
                                        cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=True)
+                    if meta["baseline_warning"]:
+                        raise ValueError("Zero-loss delivery below smoke threshold; inspect raw evidence")
                     meta["status"] = "OK"
                 except Exception as error:
                     meta["error"] = str(error)

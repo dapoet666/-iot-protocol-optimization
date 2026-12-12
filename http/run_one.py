@@ -145,15 +145,15 @@ def stop_process(proc: Any | None, name: str, timeout: float = 5.0) -> None:
 def parse_args() -> argparse.Namespace:
     project_dir = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(description="Run one HTTP/HTTPS experiment on Mininet")
-    parser.add_argument("--topo-file", type=Path, default=project_dir / "topo.py")
-    parser.add_argument("--sensor-script", type=Path, default=project_dir / "sensor.py")
+    parser.add_argument("--topo-file", type=Path, default=project_dir.parent / "topology" / "topo.py")
+    parser.add_argument("--sensor-script", type=Path, default=project_dir.parent / "sensor.py")
     parser.add_argument("--server-script", type=Path, default=project_dir / "http_server.py")
     parser.add_argument("--adapter-script", type=Path, default=project_dir / "http_adapter.py")
     parser.add_argument("--scenario", choices=("K1", "K2"), default="K1",
                         help="K1: good network; K2: packet-loss experiment")
     parser.add_argument("--loss", type=float, default=None,
                         help="K2 loss percentage; choose one of 0, 5, 10, 20")
-    parser.add_argument("--rtt", type=float, default=0.0,
+    parser.add_argument("--rtt", type=float, default=None,
                         help="WAN round-trip delay in ms; each direction gets RTT/2")
     parser.add_argument("--rate", type=str, default=None,
                         help="Optional WAN rate limit, e.g. 10mbit or 64kbit")
@@ -176,6 +176,10 @@ def parse_args() -> argparse.Namespace:
                         help="CA certificate PEM used by the HTTPS adapter")
     parser.add_argument("--mode", choices=("keep-alive", "new"), default="keep-alive")
     parser.add_argument("--jitter", action="store_true")
+    parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--queue-size", type=int, default=4096)
+    parser.add_argument("--drain-seconds", type=float, default=2.0,
+                        help="Fixed receive grace period after sensors exit (same nominal grace as MQTT)")
     parser.add_argument("--capture-interface", default="r1-eth0")
     parser.add_argument("--output-dir", type=Path, default=None,
                         help="Output directory; default results/<scenario>/<run-label>")
@@ -206,12 +210,19 @@ def main() -> int:
         if not any(abs(args.loss - allowed) < 1e-9 for allowed in (0, 5, 10, 20)):
             raise SystemExit("For K2, --loss must be one of: 0, 5, 10, 20")
         loss_pct = float(args.loss)
+        if args.rtt is None:
+            args.rtt = 100.0
+        if args.rate is None:
+            args.rate = "10mbit"
     else:
         if args.loss not in (None, 0, 0.0):
             raise SystemExit("K1 is the good-network baseline; do not set non-zero --loss")
-        if args.rtt != 0 or args.rate:
+        if args.rtt is not None or args.rate:
             raise SystemExit("K1 baseline does not accept --rtt or --rate")
         loss_pct = 0.0
+
+    if not 1 <= args.workers <= 64 or args.queue_size < 1 or args.drain_seconds < 0:
+        raise SystemExit("Invalid worker, queue or drain configuration")
 
     server_cert = args.server_cert.resolve()
     server_key = args.server_key.resolve()
@@ -310,6 +321,10 @@ def main() -> int:
             "server_certificate": server_cert.name if args.scheme == "https" else "",
             "ca_certificate": ca_cert.name if args.scheme == "https" else "",
             "jitter": args.jitter,
+            "http_workers": args.workers,
+            "http_queue_size": args.queue_size,
+            "receive_grace_seconds": args.drain_seconds,
+            "adapter_variant": "bounded_parallel_v3",
             "capture_interface": args.capture_interface,
             "wan": {
                 "interfaces": {"gateway": "hg-eth1", "router": "r1-eth0"},
@@ -370,6 +385,8 @@ def main() -> int:
             "--server-host", "10.0.3.2", "--server-port", str(args.http_port),
             "--scheme", args.scheme,
             "--mode", args.mode,
+            "--workers", str(args.workers),
+            "--queue-size", str(args.queue_size),
             "--log", str(output_dir / "adapter.csv"),
             "--ready-file", str(ready_file),
         ]
@@ -420,8 +437,21 @@ def main() -> int:
                     f"inspect sensor_h{index}.err"
                 )
 
-        # Give the single-threaded UDP adapter time to forward its remaining queue.
-        time.sleep(1.0)
+        # Fixed, recorded receive window; do not extend it for slow configurations.
+        metadata["sensors_finished_epoch_ns"] = time.time_ns()
+        time.sleep(args.drain_seconds)
+        metadata["measurement_cutoff_epoch_ns"] = time.time_ns()
+        (output_dir / "metadata.json").write_text(
+            json.dumps(metadata, indent=2, ensure_ascii=False), encoding="utf-8"
+        )
+        # Stop accepting new work; retain post-cutoff arrivals in raw CSV for audit.
+        stop_process(adapter_proc, "HTTP adapter", timeout=15.0)
+        if not (output_dir / "adapter-summary.json").is_file():
+            raise RuntimeError("HTTP adapter did not write final diagnostics")
+        (output_dir / "qdisc_hg_end.txt").write_text(
+            gateway.cmd("tc -s qdisc show dev hg-eth1"), encoding="utf-8")
+        (output_dir / "qdisc_r1_end.txt").write_text(
+            router.cmd("tc -s qdisc show dev r1-eth0"), encoding="utf-8")
 
         # Summarize how many datagrams the adapter actually received/handled.
         adapter_rows = 0
