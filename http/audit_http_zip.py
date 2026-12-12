@@ -10,6 +10,7 @@ from collections import defaultdict
 import csv
 import io
 import json
+import math
 from pathlib import Path
 import statistics
 import zipfile
@@ -90,7 +91,7 @@ def audit(archive):
             "negative_delays": negative,
             "delivery_ratio": len(matched) / len(sent) if sent else "",
             "mean_delay_ms": statistics.mean(delay_ms) if delay_ms else "",
-            "p95_delay_ms": sorted_delay[-max(1, int(len(sorted_delay) * .05))]
+            "p95_delay_ms": sorted_delay[math.ceil(len(sorted_delay) * .95) - 1]
             if sorted_delay else "",
             "pcap_bytes": capture.file_size,
             "csv_integrity_ok": complete,
