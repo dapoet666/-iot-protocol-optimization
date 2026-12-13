@@ -118,7 +118,7 @@ def run_case(args, mode, qos, rep, files, scripts):
         wait(lambda:broker.poll() is None and server.cmd(check).strip().endswith("True"),"broker")
         flags=["--tls","--ca",str(files["ca.crt"])] if mode=="tls" else []
         subscriber=launch(server,[sys.executable,"-u",str(scripts/"srv_mqtt_tls.py"),
-             "--broker","127.0.0.1","--port",str(port),"--out",str(output/"server.csv"),*flags],"subscriber.log")
+             "--broker","10.0.3.2","--port",str(port),"--out",str(output/"server.csv"),*flags],"subscriber.log")
         wait(lambda:subscriber.poll() is None and "Subscribed" in (output/"subscriber.log").read_text(errors="replace"),"subscriber")
         time.sleep(.5)  # wait for SUBACK; existing client does not log SUBACK separately
         gateway=launch(hg,[sys.executable,"-u",str(scripts/"gw_mqtt_tls.py"),
