@@ -1,0 +1,31 @@
+name: Group11 K6/K9b static checks
+on:
+  push:
+    branches: [integration/k6-k9b-lan-20261213]
+  workflow_dispatch:
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Python syntax
+        run: python -m py_compile mqtt/run_k6_mininet.py mqtt/run_k9b_firewall_baseline.py
+      - name: Shell syntax
+        run: bash -n mqtt/make_k6_lab_certs.sh
+      - name: K6 CLI help smoke
+        run: python mqtt/run_k6_mininet.py --help
+      - name: K9b CLI help smoke
+        run: python mqtt/run_k9b_firewall_baseline.py --help
+      - name: Verify that Lân archive contains TLS scripts
+        run: |
+          python - <<'PY'
+          import zipfile
+          path='mqtt/ket_qua_k6_loopback_va_k9a_lan.zip'
+          with zipfile.ZipFile(path) as z:
+              assert {'gw_mqtt_tls.py','srv_mqtt_tls.py'}.issubset(z.namelist())
+              for name in ('gw_mqtt_tls.py','srv_mqtt_tls.py'):
+                  compile(z.read(name),name,'exec')
+          PY
