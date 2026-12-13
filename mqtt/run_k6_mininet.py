@@ -109,7 +109,8 @@ def run_case(args, mode, qos, rep, files, scripts):
         # Generate broker config: never use fixed /home/adminlan... paths.
         config=output/"mosquitto.conf"
         port=8883 if mode=="tls" else 1883
-        parts=[f"listener {port} 0.0.0.0","allow_anonymous true","persistence false","log_dest stdout"]
+        parts=[f"listener {port} 0.0.0.0","allow_anonymous true","persistence false","log_dest stdout",
+               "user root"]  # isolated lab netns; certificate key is otherwise unreadable after privilege drop
         if mode=="tls":
             parts.extend([f"cafile {files['ca.crt']}",f"certfile {files['server.crt']}",f"keyfile {files['server.key']}"])
         config.write_text("\n".join(parts)+"\n")
@@ -137,6 +138,10 @@ def run_case(args, mode, qos, rep, files, scripts):
         for sensor in sensors:
             if sensor.wait(timeout=args.duration+40)!=0:
                 raise RuntimeError("A sensor failed; inspect sensor errors")
+        # Treat unexpected service exits as failures, not measurements.
+        for label,process in (("broker",broker),("subscriber",subscriber),("gateway",gateway)):
+            if process.poll() is not None:
+                raise RuntimeError(f"{label} exited early; inspect its log")
         # Consistent drain/freeze for both modes.
         stop(gateway)
         time.sleep(2)
