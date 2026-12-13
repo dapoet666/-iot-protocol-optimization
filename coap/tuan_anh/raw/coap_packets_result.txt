@@ -1,0 +1,11 @@
+--- CON POST
+  client->server: IP total 47 B = 28 + CoAP 19 B (type=CON, tkl=2, code=0.02)  hex=4202d3a9fb5bb174ff30313233343536373839
+  server->client: IP total 34 B = 28 + CoAP 6 B (type=ACK, tkl=2, code=2.04)  hex=6244d3a9fb5b
+  TONG: 81 B, 2 goi
+--- NON POST (cho phan hoi)
+  client->server: IP total 47 B = 28 + CoAP 19 B (type=NON, tkl=2, code=0.02)  hex=5202d3aafb5cb174ff30313233343536373839
+  server->client: IP total 34 B = 28 + CoAP 6 B (type=NON, tkl=2, code=2.04)  hex=524462f8fb5c
+  TONG: 81 B, 2 goi
+--- NON POST + No-Response
+  client->server: IP total 50 B = 28 + CoAP 22 B (type=NON, tkl=2, code=0.02)  hex=5202d3abfb5db174d1ea1aff30313233343536373839
+  TONG: 50 B, 1 goi
