@@ -8,6 +8,7 @@ import argparse
 import importlib.util
 import json
 import os
+import shlex
 from pathlib import Path
 import shutil
 import subprocess
@@ -68,7 +69,7 @@ def run(args):
             probe=[]
             for i in range(5):
                 snippet="import socket; s=socket.socket();s.settimeout(1); print(s.connect_ex(('10.0.3.2',1883)));s.close()"
-                response=att.cmd("python3 -c "+repr(snippet))
+                response=att.cmd("python3 -c "+shlex.quote(snippet))
                 probe.append({"i":i+1,"connect_ex":response.strip()})
                 time.sleep(1)
             after=r1.cmd("iptables -nvL FORWARD; iptables -nvL RATE_LIMIT 2>/dev/null")
