@@ -13,6 +13,7 @@ import shlex
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from datetime import datetime
 
@@ -61,6 +62,7 @@ def experiment(args, qos, repeat, rtt):
     procs, files = [], []
     net = None
     succeeded = False
+    broker_config = None
     def launch(node, command, name):
         log = (output / name).open("w")
         files.append(log)
@@ -85,18 +87,37 @@ def experiment(args, qos, repeat, rtt):
                 raise RuntimeError(f"tc failed on {interface}: {output_tc}")
             (output / f"qdisc_{interface}.txt").write_text(node.cmd(f"tc -s qdisc show dev {interface}"))
 
-        broker = launch(server, ["mosquitto", "-c", str(ROOT / "mqtt/mosq.conf"), "-v"], "broker.log")
+        # Temporary lab configuration outside conf.d; do not modify the system broker.
+        conf_dir = Path("/etc/mosquitto")
+        if not conf_dir.is_dir():
+            raise RuntimeError("Missing /etc/mosquitto; verify Mosquitto installation")
+        conf_text = "listener 1883 0.0.0.0\nallow_anonymous true\npersistence false\nlog_dest stdout\n"
+        (output / "mosquitto_k3.conf").write_text(conf_text)
+        with tempfile.NamedTemporaryFile(mode="w", prefix="group11-k3-", suffix=".conf",
+                                         dir=conf_dir, delete=False) as handle:
+            broker_config = Path(handle.name)
+            handle.write(conf_text)
+        broker_config.chmod(0o644)
+        broker = launch(server, ["mosquitto", "-c", str(broker_config), "-v"], "broker.log")
         def broker_ready():
             code = "import socket;s=socket.socket();s.settimeout(.4);print(s.connect_ex(('127.0.0.1',1883))==0);s.close()"
-            return broker.poll() is None and server.cmd("python3 -c " + shlex.quote(code)).strip().endswith("True")
-        wait_ready(broker_ready, "Mosquitto")
+            if broker.poll() is not None:
+                raise RuntimeError(f"Mosquitto exited rc={broker.returncode}; "
+                                   + (output / "broker.log").read_text(errors="replace")[-4000:])
+            return server.cmd("python3 -c " + shlex.quote(code)).strip().endswith("True")
+        try:
+            wait_ready(broker_ready, "Mosquitto", timeout=20)
+        except Exception as exc:
+            raise RuntimeError(f"Mosquitto startup failed; config={broker_config}; "
+                               f"log={output / 'broker.log'}; "
+                               + (output / "broker.log").read_text(errors="replace")[-4000:]) from exc
         subscriber = launch(server, [sys.executable, "-u", str(ROOT / "mqtt/srv_mqtt.py"),
                           "--broker", "127.0.0.1", "--out", str(output / "server.csv")], "subscriber.log")
         wait_ready(lambda: subscriber.poll() is None and has_text(output / "subscriber.log", "Ready; writing"), "MQTT subscriber")
         gateway = launch(hg, [sys.executable, "-u", str(ROOT / "mqtt/gw_mqtt.py"),
                            "--server", "10.0.3.2", "--qos", str(qos)], "gateway.log")
         wait_ready(lambda: gateway.poll() is None and has_text(output / "gateway.log", "Receiving sensor UDP"), "MQTT gateway")
-        capture = launch(r1, ["tcpdump", "-U", "-i", "r1-eth0", "-s", "0",
+        capture = launch(r1, ["tcpdump", "-Z", "root", "-U", "-i", "r1-eth0", "-s", "0",
                              "-w", str(output / "mqtt.pcap"), "tcp", "port", "1883"], "capture.log")
         time.sleep(.7)
         if capture.poll() is not None:
@@ -111,6 +132,9 @@ def experiment(args, qos, repeat, rtt):
         for i, sensor in enumerate(sensors, 1):
             if sensor.wait(timeout=args.duration + 40) != 0:
                 raise RuntimeError(f"Sensor h{i} failed")
+        for label, process in (("broker", broker), ("gateway", gateway), ("subscriber", subscriber), ("capture", capture)):
+            if process.poll() is not None:
+                raise RuntimeError(f"{label} exited before sensors finished: rc={process.returncode}")
         # Allow in-flight MQTT traffic to settle, then freeze the subscriber CSV.
         # Counting while the subscriber writes can undercount late arrivals in summary.json.
         stop(gateway)
@@ -139,6 +163,8 @@ def experiment(args, qos, repeat, rtt):
         }
         if len(sent) != args.sensors * round(args.duration / args.interval):
             raise RuntimeError("Incomplete sensor send logs")
+        if len(list(output.glob("sensor_h*.csv"))) != args.sensors or not received.issubset(sent):
+            raise RuntimeError("Sensor file count or received keys inconsistent")
         if not sent or not received_rows:
             raise RuntimeError("No real sent/received MQTT messages; measurement invalid")
         if not (output / "mqtt.pcap").is_file() or (output / "mqtt.pcap").stat().st_size <= 24:
@@ -148,12 +174,31 @@ def experiment(args, qos, repeat, rtt):
         print(json.dumps(summary, indent=2))
         return summary
     finally:
-        for p in reversed(procs):
-            stop(p)
-        for f in files:
-            f.close()
+        cleanup_errors = []
+        for proc in reversed(procs):
+            try:
+                stop(proc)
+            except Exception as exc:
+                cleanup_errors.append(f"pid={proc.pid}: {exc}")
+        for stream in files:
+            stream.close()
         if net is not None:
-            net.stop()
+            try:
+                net.stop()
+            except Exception as exc:
+                cleanup_errors.append(f"net.stop: {exc}")
+        if broker_config is not None:
+            try:
+                broker_config.unlink(missing_ok=True)
+            except OSError as exc:
+                cleanup_errors.append(f"temporary config: {exc}")
+        if cleanup_errors:
+            (output / "cleanup_errors.txt").write_text("\n".join(cleanup_errors))
+            if succeeded:
+                succeeded = False
+                (output / "summary.json").unlink(missing_ok=True)
+                (output / "FAILED.txt").write_text("Cleanup failed; inspect cleanup_errors.txt\n")
+                raise RuntimeError("Cleanup failed: " + "; ".join(cleanup_errors))
         if not succeeded:
             (output / "FAILED.txt").write_text("Incomplete run; inspect logs. Not a valid measurement.\n")
 
@@ -187,23 +232,24 @@ def main():
             raise ValueError("RTT must be one of 20, 100, 300 ms")
     except ValueError as e:
         p.error("Invalid --rtts: " + str(e))
-    results = []
+    dest = args.output.resolve()
+    dest.mkdir(parents=True, exist_ok=True)
+    index = dest / "index.csv"
+    fields = ["scenario", "qos", "repeat", "rtt_target_ms", "loss_percent_each_direction",
+              "sent_unique", "received_unique", "matched", "delivery_ratio", "duplicate_rows"]
     try:
-        for rtt in rtts:
-            for qos in ([0, 1] if args.qos == "both" else [int(args.qos)]):
-                for run in range(1, args.repeats + 1):
-                    results.append(experiment(args, qos, run, rtt))
+        with index.open("a", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=fields, extrasaction="ignore")
+            if index.stat().st_size == 0:
+                writer.writeheader()
+            for rtt in rtts:
+                for qos in ([0, 1] if args.qos == "both" else [int(args.qos)]):
+                    for run in range(1, args.repeats + 1):
+                        writer.writerow(experiment(args, qos, run, rtt))
+                        stream.flush()
     except Exception as e:
         print("Experiment failed: " + str(e), file=sys.stderr)
         return 1
-    dest = args.output.resolve()
-    dest.mkdir(parents=True, exist_ok=True)
-    with (dest / "index.csv").open("w", newline="") as stream:
-        fields = ["scenario", "qos", "repeat", "rtt_target_ms", "loss_percent_each_direction", "sent_unique", "received_unique",
-                  "matched", "delivery_ratio", "duplicate_rows"]
-        writer = csv.DictWriter(stream, fieldnames=fields, extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows(results)
     print("Result index:", dest / "index.csv")
     return 0
 
