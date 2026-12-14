@@ -1,0 +1,1891 @@
+{
+  "date": "2026-12-14",
+  "repository": "dapoet666/-iot-protocol-optimization",
+  "note": "Snapshot of original seven branches before handoff; metadata only, not binary content audit.",
+  "branches": [
+    {
+      "name": "main",
+      "commit": "f80c261cd24c76a5fad525a8d204b605eb297ec2",
+      "truncated": false,
+      "files": [
+        {
+          "path": ".gitignore",
+          "sha": "6ff7378f20ee9570a320cf59ae0fe9c5b100e722",
+          "bytes": 4698
+        },
+        {
+          "path": "bang_doi_chieu_MQTT_QoS0.xlsx",
+          "sha": "954e6049304d0db417b72015279396c1bc6489fc",
+          "bytes": 15835
+        },
+        {
+          "path": "http/analyze.py",
+          "sha": "4a80f8006489fba380a740d44e03f393cf1a8d0c",
+          "bytes": 12522
+        },
+        {
+          "path": "http/http_adapter.py",
+          "sha": "f26424c29d3ee25b8dd61e5502d65591d2a3b2e3",
+          "bytes": 18446
+        },
+        {
+          "path": "http/http_adapter_1.py",
+          "sha": "758c70d9e022b5b5850c4da907423f6c3eaddb71",
+          "bytes": 14549
+        },
+        {
+          "path": "http/http_adapter_2.py",
+          "sha": "f26424c29d3ee25b8dd61e5502d65591d2a3b2e3",
+          "bytes": 18446
+        },
+        {
+          "path": "http/http_server.py",
+          "sha": "4b873553400b32f7779c3ee8244aa3057df7b58c",
+          "bytes": 6256
+        },
+        {
+          "path": "http/requirements_optional.txt",
+          "sha": "3cf9f815f6a9d58cbd9e8615879716fa3cce8be8",
+          "bytes": 16
+        },
+        {
+          "path": "http/run_http_suite.py",
+          "sha": "1b7ae1e1f7242ae5b6ef519eb73f23427a76ebbd",
+          "bytes": 9923
+        },
+        {
+          "path": "http/run_one.py",
+          "sha": "187d48d70340fb79422fd5e5cc538a303a85ad06",
+          "bytes": 22478
+        },
+        {
+          "path": "http/tests/test_parallel_adapter.py",
+          "sha": "c47c3447cfc0483894f03a4050af1f564122b767",
+          "bytes": 3627
+        },
+        {
+          "path": "k7_summary.csv",
+          "sha": "7da521321fe6ff2ee1ee2865d3c495f280652039",
+          "bytes": 18040
+        },
+        {
+          "path": "lan_mqtt_tls_toolkit.sh",
+          "sha": "ea37a088b4499c98f3902426a16898117ad3f95f",
+          "bytes": 23794
+        },
+        {
+          "path": "mqtt/A5_A6_AUDIT_REAL_RESULTS_2026-12-10.md",
+          "sha": "6d25bf1cee2c34321bf4c0662c52c3c5a937b8cc",
+          "bytes": 4504
+        },
+        {
+          "path": "mqtt/A7_DATA_INVENTORY_2026-12-03.md",
+          "sha": "ca9e3f4fe6f7dc56b0f571905a121e584c443d5c",
+          "bytes": 4140
+        },
+        {
+          "path": "mqtt/A8_MQTT_REPORT_DRAFT_2026-12-06.md",
+          "sha": "20fa65de51b5244e4702f49a10d8f3f0f6304c1c",
+          "bytes": 12874
+        },
+        {
+          "path": "mqtt/K4_LAN_AUDIT_2026-12-14.md",
+          "sha": "575d5e9e508f79a80c98ba47972bfba5ba8a90c7",
+          "bytes": 2850
+        },
+        {
+          "path": "mqtt/README.md",
+          "sha": "5bb2e82a71eebfce223eba02728d0a487d3632d0",
+          "bytes": 3004
+        },
+        {
+          "path": "mqtt/RUNBOOK_A3_A5.md",
+          "sha": "54058ab5a8c7651d0a065bbfb93a10c6f0eee3b2",
+          "bytes": 3982
+        },
+        {
+          "path": "mqtt/TEST_REPORT_2026-11-24.md",
+          "sha": "b391f99c458f4caf5ff938107a9d945af39aee42",
+          "bytes": 2424
+        },
+        {
+          "path": "mqtt/analyze_mqtt.py",
+          "sha": "bfe450448937a1f02512215b5b1d1ee3773812c1",
+          "bytes": 6100
+        },
+        {
+          "path": "mqtt/gui_ThanhLam/ca.crt",
+          "sha": "cf3cbba7fb7e4f9717ab6ad89f968050e09b6fff",
+          "bytes": 1115
+        },
+        {
+          "path": "mqtt/gui_ThanhLam/server.crt",
+          "sha": "c26124126b4e83b71ba16b9e6d5533f961dccb05",
+          "bytes": 1135
+        },
+        {
+          "path": "mqtt/gui_ThanhLam/server.key",
+          "sha": "d6ffb75c55ca1c83919ef468f8a9f1c0f9110d76",
+          "bytes": 1704
+        },
+        {
+          "path": "mqtt/gw_mqtt.py",
+          "sha": "30aef54ff1cfa827118915300a173e4b4b7ca800",
+          "bytes": 3938
+        },
+        {
+          "path": "mqtt/ket_qua_K9b_baseline_lan.zip",
+          "sha": "ce723dfe5e3ac2413ce66a3240c0ae8b95512f05",
+          "bytes": 8089
+        },
+        {
+          "path": "mqtt/ket_qua_k6_loopback_va_k9a_lan.zip",
+          "sha": "5b137e06826596bd0f213eb3e2af0ea13b9858f6",
+          "bytes": 59268
+        },
+        {
+          "path": "mqtt/ket_qua_mqtt_K6_lan.zip",
+          "sha": "c9bcba10dd0ae622c44da010c67cbe36d7cacf1a",
+          "bytes": 338747
+        },
+        {
+          "path": "mqtt/ket_qua_thuc_nghiem_mqtt_lan.zip",
+          "sha": "434bb04f25694d334e3aebdbc6afd65ebbc03660",
+          "bytes": 10425693
+        },
+        {
+          "path": "mqtt/mosq.conf",
+          "sha": "1f754beb156c83bd6594933d2ba0ac63531b60f5",
+          "bytes": 201
+        },
+        {
+          "path": "mqtt/requirements.txt",
+          "sha": "3d9a35fc0b1df650a51a681ae3aeac54b10d5611",
+          "bytes": 20
+        },
+        {
+          "path": "mqtt/results_k4_lan.zip",
+          "sha": "777d6396c1a03d3ee5840e6adb230ee5f1d43c8d",
+          "bytes": 1827982
+        },
+        {
+          "path": "mqtt/run_mqtt_k1.py",
+          "sha": "47780eef455227bf2712938d6d45a23643abe0e5",
+          "bytes": 8793
+        },
+        {
+          "path": "mqtt/run_mqtt_k2.py",
+          "sha": "79771d27f32b8f3f58a5ee3aebcbf6a8e85bcf34",
+          "bytes": 9653
+        },
+        {
+          "path": "mqtt/srv_mqtt.py",
+          "sha": "0a0f98b6577ac5242a176536098dc57875d305e3",
+          "bytes": 3875
+        },
+        {
+          "path": "mqtt/tests/test_analyze_mqtt.py",
+          "sha": "70f50b75d8227ab02dcecc8df526ff996ac7cf22",
+          "bytes": 2097
+        },
+        {
+          "path": "mqtt/tests/test_mqtt.py",
+          "sha": "afd5ee4469f9684303f2d2df36078e3cd6d87c2c",
+          "bytes": 4900
+        },
+        {
+          "path": "netem,tbf.py",
+          "sha": "4886f5d02033729a8265423121f816b44a543fdd",
+          "bytes": 3351
+        },
+        {
+          "path": "qos0_tsoff_TCPorIP.png",
+          "sha": "f6085cc71670839af386e8f723f3c7476c515a87",
+          "bytes": 984540
+        },
+        {
+          "path": "qos0_tsoff_mqtt.png",
+          "sha": "e3b2c50896c9cc40dffe35d1d28ca27029d404dc",
+          "bytes": 917433
+        },
+        {
+          "path": "qos0_tson_TCPIP.png",
+          "sha": "0f97e28e356f0b017d33063009c5d9ac1b705fcb",
+          "bytes": 940390
+        },
+        {
+          "path": "qos0_tson_mqtt.png",
+          "sha": "2dada36d6050d9804cf1981126d54e67e955f00a",
+          "bytes": 678597
+        },
+        {
+          "path": "qos1_tsof_TCPIP_PB.png",
+          "sha": "f95e0b5b66e213c43a6d6425f4d600f0f170165e",
+          "bytes": 898188
+        },
+        {
+          "path": "qos1_tsoff_TCPIP_PL.png",
+          "sha": "2a32cc5a4ce801786094b9e3df1abdfe28d1b967",
+          "bytes": 944407
+        },
+        {
+          "path": "qos1_tsoff_mqtt_PB.png",
+          "sha": "309c4329c35a2c766cda7fd19ce9f2b5d35f7c88",
+          "bytes": 618970
+        },
+        {
+          "path": "qos1_tsoff_mqtt_PL.png",
+          "sha": "22229b1f9f388aff5f72a324bb9801df37e2704a",
+          "bytes": 919832
+        },
+        {
+          "path": "results/http_smoke_v3.zip",
+          "sha": "4deb07f736175f3f184137b644f30aa73135b660",
+          "bytes": 35276111
+        },
+        {
+          "path": "sensor.py",
+          "sha": "1034f8d685cb059d72f7e25e416c404d1a04ce9a",
+          "bytes": 6836
+        },
+        {
+          "path": "topology/README.md",
+          "sha": "3dc82b128a3e6d3ecd469d8701628016c527352a",
+          "bytes": 142
+        },
+        {
+          "path": "topology/Topo.py đã thêm att",
+          "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+          "bytes": 1
+        },
+        {
+          "path": "topology/firewall.sh",
+          "sha": "5a00c7f43d8d84c7924a332b5303af4e210050fd",
+          "bytes": 1190
+        },
+        {
+          "path": "topology/topo.py",
+          "sha": "df815963b5f7b5c71d1ef04384ad19b774e5c156",
+          "bytes": 2867
+        }
+      ]
+    },
+    {
+      "name": "CoAP",
+      "commit": "6b28989f93cf565b32c96a4475f5aa712368eb7b",
+      "truncated": false,
+      "files": [
+        {
+          "path": ".gitignore",
+          "sha": "6ff7378f20ee9570a320cf59ae0fe9c5b100e722",
+          "bytes": 4698
+        },
+        {
+          "path": "README.md",
+          "sha": "7f1120ece572587d9bae45c2bb9127ab67ae7046",
+          "bytes": 2863
+        },
+        {
+          "path": "coap_adapter.py",
+          "sha": "a317e9e2f369faf9f13a95f64d38189c0cee1ffa",
+          "bytes": 11444
+        },
+        {
+          "path": "coap_lite.py",
+          "sha": "82c8cbcf8001fec819bc38b490e87affc7f17090",
+          "bytes": 3639
+        },
+        {
+          "path": "coap_server.py",
+          "sha": "6bb661ad8e133462e667c4ea753bfacdae51cdd4",
+          "bytes": 4432
+        },
+        {
+          "path": "coap_sim.py",
+          "sha": "ff8e1aa2544bf5b36740cc02846b2adbcd940f00",
+          "bytes": 10677
+        },
+        {
+          "path": "fake_sensors.py",
+          "sha": "e68894e48956d9fc99c2aa9cf541cfd8239475ed",
+          "bytes": 1100
+        },
+        {
+          "path": "k7_phases.py",
+          "sha": "f018f04f91acddca4a4c60a68c2e15ba21a75119",
+          "bytes": 1568
+        },
+        {
+          "path": "ket_qua_thuc_nghiem_coap_lan.zip",
+          "sha": "9638600c38084ee3b206e0b4574bb74ec487e3f9",
+          "bytes": 22604041
+        },
+        {
+          "path": "lossy_proxy.py",
+          "sha": "207b7b99300e0e1c0a36d94ec2d927ae79cb9a52",
+          "bytes": 1620
+        },
+        {
+          "path": "quick_stats.py",
+          "sha": "84758354f269cb8ec66d3f99574ef0ad3562c1e2",
+          "bytes": 1915
+        },
+        {
+          "path": "run_coap_mininet.py",
+          "sha": "6842cef7657596de89c98aa72838bef82ea3ae9c",
+          "bytes": 6148
+        },
+        {
+          "path": "topology/README.md",
+          "sha": "3dc82b128a3e6d3ecd469d8701628016c527352a",
+          "bytes": 142
+        },
+        {
+          "path": "validate_theory.py",
+          "sha": "622489824ea4751c81c3fcd55072d0973eef5eb4",
+          "bytes": 3688
+        }
+      ]
+    },
+    {
+      "name": "integration/coap-k7-20261210",
+      "commit": "090c1fc27450194e0575da18ef55f0a603a7b4fd",
+      "truncated": false,
+      "files": [
+        {
+          "path": ".github/workflows/coap-smoke.yml",
+          "sha": "78c975417ebef3052b7d18828f8fd094f1368e66",
+          "bytes": 654
+        },
+        {
+          "path": ".gitignore",
+          "sha": "6ff7378f20ee9570a320cf59ae0fe9c5b100e722",
+          "bytes": 4698
+        },
+        {
+          "path": "bang_doi_chieu_MQTT_QoS0.xlsx",
+          "sha": "954e6049304d0db417b72015279396c1bc6489fc",
+          "bytes": 15835
+        },
+        {
+          "path": "coap/AUDIT_LAN_RESULTS_2026-12-10.md",
+          "sha": "b24635f0055981768a3285a3267a177021489aa0",
+          "bytes": 6963
+        },
+        {
+          "path": "coap/GROUP11_FINAL_EVIDENCE_MATRIX_2026-12-13.md",
+          "sha": "ceaa2c2c71a00bde61ceb2f9edfe576b75aef4e7",
+          "bytes": 1795
+        },
+        {
+          "path": "coap/INTEGRATION_README.md",
+          "sha": "9c7aed0c24eb18f84b9a773db8125e6f83135ef6",
+          "bytes": 6219
+        },
+        {
+          "path": "coap/K7_FINAL_DECISION_2026-12-10.md",
+          "sha": "d7f00e1e453f8ab77933c2f8a51795374e061faf",
+          "bytes": 5196
+        },
+        {
+          "path": "coap/README_HIEP.md",
+          "sha": "7f1120ece572587d9bae45c2bb9127ab67ae7046",
+          "bytes": 2863
+        },
+        {
+          "path": "coap/REPORT_HIEP_TUAN_ANH_2026-12-13.md",
+          "sha": "6bc8c224275aba08f5306ae94765904c0290513b",
+          "bytes": 3524
+        },
+        {
+          "path": "coap/analysis/k7_state_phase_audit.csv",
+          "sha": "7a8437bb8d92cd2503c9d3b362cdf4a73a67f9c6",
+          "bytes": 1950
+        },
+        {
+          "path": "coap/analyze_k7_states.py",
+          "sha": "c6f5a9a5f06cc7532b0ed684fa9a8a2fb299e6b1",
+          "bytes": 4730
+        },
+        {
+          "path": "coap/coap_adapter.py",
+          "sha": "a317e9e2f369faf9f13a95f64d38189c0cee1ffa",
+          "bytes": 11444
+        },
+        {
+          "path": "coap/coap_lite.py",
+          "sha": "82c8cbcf8001fec819bc38b490e87affc7f17090",
+          "bytes": 3639
+        },
+        {
+          "path": "coap/coap_server.py",
+          "sha": "6bb661ad8e133462e667c4ea753bfacdae51cdd4",
+          "bytes": 4432
+        },
+        {
+          "path": "coap/export_state_csv.py",
+          "sha": "5fabea797a18149e8eb8f2597661ee3f524686b3",
+          "bytes": 1372
+        },
+        {
+          "path": "coap/fake_sensors.py",
+          "sha": "e68894e48956d9fc99c2aa9cf541cfd8239475ed",
+          "bytes": 1100
+        },
+        {
+          "path": "coap/k7_phases.py",
+          "sha": "f018f04f91acddca4a4c60a68c2e15ba21a75119",
+          "bytes": 1568
+        },
+        {
+          "path": "coap/lossy_proxy.py",
+          "sha": "207b7b99300e0e1c0a36d94ec2d927ae79cb9a52",
+          "bytes": 1620
+        },
+        {
+          "path": "coap/quick_stats.py",
+          "sha": "dba76389f5c04f0afb3c099c8972ccce1ea34b01",
+          "bytes": 2904
+        },
+        {
+          "path": "coap/run_coap_mininet.py",
+          "sha": "0bfad6b75ed83dd7333fe1ef000aa0b5187e8083",
+          "bytes": 6219
+        },
+        {
+          "path": "coap/run_coap_suite.py",
+          "sha": "226a4ca7b979745af2287f04192c43572d91ff14",
+          "bytes": 6540
+        },
+        {
+          "path": "coap/tests/smoke_local.py",
+          "sha": "a8e41bb6369d879fea68e6532bb510c7de0047a3",
+          "bytes": 3653
+        },
+        {
+          "path": "coap/tuan_anh/raw/coap_packets_result.txt",
+          "sha": "4f7f55a96ae91b3fa4de93eaa8d0a419adc047c3",
+          "bytes": 689
+        },
+        {
+          "path": "coap/tuan_anh/raw/coap_sim (1).py",
+          "sha": "68920d54156c1f7de67e3204fe2dbf61844206e8",
+          "bytes": 11154
+        },
+        {
+          "path": "coap/tuan_anh/raw/coap_sim.py",
+          "sha": "099b5011a047730a87238fea1a0d743b5c6928dd",
+          "bytes": 10974
+        },
+        {
+          "path": "coap/tuan_anh/raw/dtls_result.txt",
+          "sha": "366be234deabe7a1fa4a77f184c5bf4e38be9233",
+          "bytes": 1938
+        },
+        {
+          "path": "coap/tuan_anh/raw/fig1_timeseries.csv",
+          "sha": "3f842885900330daefc25bab75176011d61fab9a",
+          "bytes": 3580
+        },
+        {
+          "path": "coap/tuan_anh/raw/fig2_tradeoff.csv",
+          "sha": "ce01a7c901a7889982c1db3ae8fa5ed03288ab69",
+          "bytes": 429
+        },
+        {
+          "path": "coap/tuan_anh/raw/fig3_beta.csv",
+          "sha": "88a424677d8c2d4bc7d7b717175837d0ebd2d16e",
+          "bytes": 470
+        },
+        {
+          "path": "coap/tuan_anh/raw/k7_figures_data.py",
+          "sha": "4413bb29352778ab3a804f3773700e1319f29ce6",
+          "bytes": 3121
+        },
+        {
+          "path": "coap/tuan_anh/raw/measure_coap.py",
+          "sha": "e66207efcca9ebfa5461b3ac0f485c776b42446f",
+          "bytes": 2759
+        },
+        {
+          "path": "coap/tuan_anh/raw/measure_dtls.py",
+          "sha": "2323bda78d8ace37b9876178869083f0c57db03a",
+          "bytes": 3891
+        },
+        {
+          "path": "http/analyze.py",
+          "sha": "4a80f8006489fba380a740d44e03f393cf1a8d0c",
+          "bytes": 12522
+        },
+        {
+          "path": "http/http_adapter.py",
+          "sha": "33701d7c674efbbc2abe0ab7aad2e9d0ca489f59",
+          "bytes": 10149
+        },
+        {
+          "path": "http/http_server.py",
+          "sha": "4b873553400b32f7779c3ee8244aa3057df7b58c",
+          "bytes": 6256
+        },
+        {
+          "path": "http/requirements_optional.txt",
+          "sha": "3cf9f815f6a9d58cbd9e8615879716fa3cce8be8",
+          "bytes": 16
+        },
+        {
+          "path": "http/run_one.py",
+          "sha": "269a9f99c73b619051e145c67f486d7ce5f66d53",
+          "bytes": 20157
+        },
+        {
+          "path": "k7_summary.csv",
+          "sha": "7da521321fe6ff2ee1ee2865d3c495f280652039",
+          "bytes": 18040
+        },
+        {
+          "path": "lan_mqtt_tls_toolkit.sh",
+          "sha": "ea37a088b4499c98f3902426a16898117ad3f95f",
+          "bytes": 23794
+        },
+        {
+          "path": "mqtt/A5_A6_AUDIT_REAL_RESULTS_2026-12-10.md",
+          "sha": "6d25bf1cee2c34321bf4c0662c52c3c5a937b8cc",
+          "bytes": 4504
+        },
+        {
+          "path": "mqtt/A7_DATA_INVENTORY_2026-12-03.md",
+          "sha": "ca9e3f4fe6f7dc56b0f571905a121e584c443d5c",
+          "bytes": 4140
+        },
+        {
+          "path": "mqtt/A8_MQTT_REPORT_DRAFT_2026-12-06.md",
+          "sha": "20fa65de51b5244e4702f49a10d8f3f0f6304c1c",
+          "bytes": 12874
+        },
+        {
+          "path": "mqtt/README.md",
+          "sha": "5bb2e82a71eebfce223eba02728d0a487d3632d0",
+          "bytes": 3004
+        },
+        {
+          "path": "mqtt/RUNBOOK_A3_A5.md",
+          "sha": "54058ab5a8c7651d0a065bbfb93a10c6f0eee3b2",
+          "bytes": 3982
+        },
+        {
+          "path": "mqtt/TEST_REPORT_2026-11-24.md",
+          "sha": "b391f99c458f4caf5ff938107a9d945af39aee42",
+          "bytes": 2424
+        },
+        {
+          "path": "mqtt/analyze_mqtt.py",
+          "sha": "bfe450448937a1f02512215b5b1d1ee3773812c1",
+          "bytes": 6100
+        },
+        {
+          "path": "mqtt/gui_ThanhLam/ca.crt",
+          "sha": "cf3cbba7fb7e4f9717ab6ad89f968050e09b6fff",
+          "bytes": 1115
+        },
+        {
+          "path": "mqtt/gui_ThanhLam/server.crt",
+          "sha": "c26124126b4e83b71ba16b9e6d5533f961dccb05",
+          "bytes": 1135
+        },
+        {
+          "path": "mqtt/gui_ThanhLam/server.key",
+          "sha": "d6ffb75c55ca1c83919ef468f8a9f1c0f9110d76",
+          "bytes": 1704
+        },
+        {
+          "path": "mqtt/gw_mqtt.py",
+          "sha": "30aef54ff1cfa827118915300a173e4b4b7ca800",
+          "bytes": 3938
+        },
+        {
+          "path": "mqtt/ket_qua_thuc_nghiem_mqtt_lan.zip",
+          "sha": "434bb04f25694d334e3aebdbc6afd65ebbc03660",
+          "bytes": 10425693
+        },
+        {
+          "path": "mqtt/mosq.conf",
+          "sha": "1f754beb156c83bd6594933d2ba0ac63531b60f5",
+          "bytes": 201
+        },
+        {
+          "path": "mqtt/requirements.txt",
+          "sha": "3d9a35fc0b1df650a51a681ae3aeac54b10d5611",
+          "bytes": 20
+        },
+        {
+          "path": "mqtt/run_mqtt_k1.py",
+          "sha": "47780eef455227bf2712938d6d45a23643abe0e5",
+          "bytes": 8793
+        },
+        {
+          "path": "mqtt/run_mqtt_k2.py",
+          "sha": "79771d27f32b8f3f58a5ee3aebcbf6a8e85bcf34",
+          "bytes": 9653
+        },
+        {
+          "path": "mqtt/srv_mqtt.py",
+          "sha": "0a0f98b6577ac5242a176536098dc57875d305e3",
+          "bytes": 3875
+        },
+        {
+          "path": "mqtt/tests/test_analyze_mqtt.py",
+          "sha": "70f50b75d8227ab02dcecc8df526ff996ac7cf22",
+          "bytes": 2097
+        },
+        {
+          "path": "mqtt/tests/test_mqtt.py",
+          "sha": "afd5ee4469f9684303f2d2df36078e3cd6d87c2c",
+          "bytes": 4900
+        },
+        {
+          "path": "netem,tbf.py",
+          "sha": "4886f5d02033729a8265423121f816b44a543fdd",
+          "bytes": 3351
+        },
+        {
+          "path": "qos0_tsoff_TCPorIP.png",
+          "sha": "f6085cc71670839af386e8f723f3c7476c515a87",
+          "bytes": 984540
+        },
+        {
+          "path": "qos0_tsoff_mqtt.png",
+          "sha": "e3b2c50896c9cc40dffe35d1d28ca27029d404dc",
+          "bytes": 917433
+        },
+        {
+          "path": "qos0_tson_TCPIP.png",
+          "sha": "0f97e28e356f0b017d33063009c5d9ac1b705fcb",
+          "bytes": 940390
+        },
+        {
+          "path": "qos0_tson_mqtt.png",
+          "sha": "2dada36d6050d9804cf1981126d54e67e955f00a",
+          "bytes": 678597
+        },
+        {
+          "path": "qos1_tsof_TCPIP_PB.png",
+          "sha": "f95e0b5b66e213c43a6d6425f4d600f0f170165e",
+          "bytes": 898188
+        },
+        {
+          "path": "qos1_tsoff_TCPIP_PL.png",
+          "sha": "2a32cc5a4ce801786094b9e3df1abdfe28d1b967",
+          "bytes": 944407
+        },
+        {
+          "path": "qos1_tsoff_mqtt_PB.png",
+          "sha": "309c4329c35a2c766cda7fd19ce9f2b5d35f7c88",
+          "bytes": 618970
+        },
+        {
+          "path": "qos1_tsoff_mqtt_PL.png",
+          "sha": "22229b1f9f388aff5f72a324bb9801df37e2704a",
+          "bytes": 919832
+        },
+        {
+          "path": "sensor.py",
+          "sha": "1034f8d685cb059d72f7e25e416c404d1a04ce9a",
+          "bytes": 6836
+        },
+        {
+          "path": "topology/README.md",
+          "sha": "3dc82b128a3e6d3ecd469d8701628016c527352a",
+          "bytes": 142
+        },
+        {
+          "path": "topology/Topo.py đã thêm att",
+          "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+          "bytes": 1
+        },
+        {
+          "path": "topology/firewall.sh",
+          "sha": "5a00c7f43d8d84c7924a332b5303af4e210050fd",
+          "bytes": 1190
+        },
+        {
+          "path": "topology/topo.py",
+          "sha": "df815963b5f7b5c71d1ef04384ad19b774e5c156",
+          "bytes": 2867
+        }
+      ]
+    },
+    {
+      "name": "integration/http-k1-k2-20261210",
+      "commit": "00b6cb18c10fe973614c37158d767281e7bc5725",
+      "truncated": false,
+      "files": [
+        {
+          "path": ".gitignore",
+          "sha": "6ff7378f20ee9570a320cf59ae0fe9c5b100e722",
+          "bytes": 4698
+        },
+        {
+          "path": "bang_doi_chieu_MQTT_QoS0.xlsx",
+          "sha": "954e6049304d0db417b72015279396c1bc6489fc",
+          "bytes": 15835
+        },
+        {
+          "path": "http/AUDIT_LAM_RESULTS_2026-12-12.md",
+          "sha": "fe7877a2092e7e9df876fed32c00303a5d451673",
+          "bytes": 6313
+        },
+        {
+          "path": "http/INTEGRATION_README_2026-12-10.md",
+          "sha": "df76e73d50ac28d223f39d1da4a36e1fd191108b",
+          "bytes": 3166
+        },
+        {
+          "path": "http/RETEST_V3_2026-12-12.md",
+          "sha": "13aa65b58c488dee84298cf00004dfc98301679b",
+          "bytes": 1926
+        },
+        {
+          "path": "http/analyze.py",
+          "sha": "4a80f8006489fba380a740d44e03f393cf1a8d0c",
+          "bytes": 12522
+        },
+        {
+          "path": "http/audit_http_zip.py",
+          "sha": "ad066d2324117652767bed2a090827605883e051",
+          "bytes": 6111
+        },
+        {
+          "path": "http/http_adapter.py",
+          "sha": "1e58b52f7efe67a2850b95045dbe3fa6fe6fb336",
+          "bytes": 13441
+        },
+        {
+          "path": "http/http_server.py",
+          "sha": "4b873553400b32f7779c3ee8244aa3057df7b58c",
+          "bytes": 6256
+        },
+        {
+          "path": "http/requirements_optional.txt",
+          "sha": "3cf9f815f6a9d58cbd9e8615879716fa3cce8be8",
+          "bytes": 16
+        },
+        {
+          "path": "http/run_http_suite.py",
+          "sha": "1b7ae1e1f7242ae5b6ef519eb73f23427a76ebbd",
+          "bytes": 9923
+        },
+        {
+          "path": "http/run_one.py",
+          "sha": "62f8f55e3dd69a69e51ebed9b8549480c82008ad",
+          "bytes": 22453
+        },
+        {
+          "path": "http/tests/test_parallel_adapter.py",
+          "sha": "c47c3447cfc0483894f03a4050af1f564122b767",
+          "bytes": 3627
+        },
+        {
+          "path": "k7_summary.csv",
+          "sha": "7da521321fe6ff2ee1ee2865d3c495f280652039",
+          "bytes": 18040
+        },
+        {
+          "path": "lan_mqtt_tls_toolkit.sh",
+          "sha": "ea37a088b4499c98f3902426a16898117ad3f95f",
+          "bytes": 23794
+        },
+        {
+          "path": "mqtt/A5_A6_AUDIT_REAL_RESULTS_2026-12-10.md",
+          "sha": "6d25bf1cee2c34321bf4c0662c52c3c5a937b8cc",
+          "bytes": 4504
+        },
+        {
+          "path": "mqtt/A7_DATA_INVENTORY_2026-12-03.md",
+          "sha": "ca9e3f4fe6f7dc56b0f571905a121e584c443d5c",
+          "bytes": 4140
+        },
+        {
+          "path": "mqtt/A8_MQTT_REPORT_DRAFT_2026-12-06.md",
+          "sha": "20fa65de51b5244e4702f49a10d8f3f0f6304c1c",
+          "bytes": 12874
+        },
+        {
+          "path": "mqtt/README.md",
+          "sha": "5bb2e82a71eebfce223eba02728d0a487d3632d0",
+          "bytes": 3004
+        },
+        {
+          "path": "mqtt/RUNBOOK_A3_A5.md",
+          "sha": "54058ab5a8c7651d0a065bbfb93a10c6f0eee3b2",
+          "bytes": 3982
+        },
+        {
+          "path": "mqtt/TEST_REPORT_2026-11-24.md",
+          "sha": "b391f99c458f4caf5ff938107a9d945af39aee42",
+          "bytes": 2424
+        },
+        {
+          "path": "mqtt/analyze_mqtt.py",
+          "sha": "bfe450448937a1f02512215b5b1d1ee3773812c1",
+          "bytes": 6100
+        },
+        {
+          "path": "mqtt/gui_ThanhLam/ca.crt",
+          "sha": "cf3cbba7fb7e4f9717ab6ad89f968050e09b6fff",
+          "bytes": 1115
+        },
+        {
+          "path": "mqtt/gui_ThanhLam/server.crt",
+          "sha": "c26124126b4e83b71ba16b9e6d5533f961dccb05",
+          "bytes": 1135
+        },
+        {
+          "path": "mqtt/gui_ThanhLam/server.key",
+          "sha": "d6ffb75c55ca1c83919ef468f8a9f1c0f9110d76",
+          "bytes": 1704
+        },
+        {
+          "path": "mqtt/gw_mqtt.py",
+          "sha": "30aef54ff1cfa827118915300a173e4b4b7ca800",
+          "bytes": 3938
+        },
+        {
+          "path": "mqtt/ket_qua_thuc_nghiem_mqtt_lan.zip",
+          "sha": "434bb04f25694d334e3aebdbc6afd65ebbc03660",
+          "bytes": 10425693
+        },
+        {
+          "path": "mqtt/mosq.conf",
+          "sha": "1f754beb156c83bd6594933d2ba0ac63531b60f5",
+          "bytes": 201
+        },
+        {
+          "path": "mqtt/requirements.txt",
+          "sha": "3d9a35fc0b1df650a51a681ae3aeac54b10d5611",
+          "bytes": 20
+        },
+        {
+          "path": "mqtt/run_mqtt_k1.py",
+          "sha": "47780eef455227bf2712938d6d45a23643abe0e5",
+          "bytes": 8793
+        },
+        {
+          "path": "mqtt/run_mqtt_k2.py",
+          "sha": "79771d27f32b8f3f58a5ee3aebcbf6a8e85bcf34",
+          "bytes": 9653
+        },
+        {
+          "path": "mqtt/srv_mqtt.py",
+          "sha": "0a0f98b6577ac5242a176536098dc57875d305e3",
+          "bytes": 3875
+        },
+        {
+          "path": "mqtt/tests/test_analyze_mqtt.py",
+          "sha": "70f50b75d8227ab02dcecc8df526ff996ac7cf22",
+          "bytes": 2097
+        },
+        {
+          "path": "mqtt/tests/test_mqtt.py",
+          "sha": "afd5ee4469f9684303f2d2df36078e3cd6d87c2c",
+          "bytes": 4900
+        },
+        {
+          "path": "netem,tbf.py",
+          "sha": "4886f5d02033729a8265423121f816b44a543fdd",
+          "bytes": 3351
+        },
+        {
+          "path": "qos0_tsoff_TCPorIP.png",
+          "sha": "f6085cc71670839af386e8f723f3c7476c515a87",
+          "bytes": 984540
+        },
+        {
+          "path": "qos0_tsoff_mqtt.png",
+          "sha": "e3b2c50896c9cc40dffe35d1d28ca27029d404dc",
+          "bytes": 917433
+        },
+        {
+          "path": "qos0_tson_TCPIP.png",
+          "sha": "0f97e28e356f0b017d33063009c5d9ac1b705fcb",
+          "bytes": 940390
+        },
+        {
+          "path": "qos0_tson_mqtt.png",
+          "sha": "2dada36d6050d9804cf1981126d54e67e955f00a",
+          "bytes": 678597
+        },
+        {
+          "path": "qos1_tsof_TCPIP_PB.png",
+          "sha": "f95e0b5b66e213c43a6d6425f4d600f0f170165e",
+          "bytes": 898188
+        },
+        {
+          "path": "qos1_tsoff_TCPIP_PL.png",
+          "sha": "2a32cc5a4ce801786094b9e3df1abdfe28d1b967",
+          "bytes": 944407
+        },
+        {
+          "path": "qos1_tsoff_mqtt_PB.png",
+          "sha": "309c4329c35a2c766cda7fd19ce9f2b5d35f7c88",
+          "bytes": 618970
+        },
+        {
+          "path": "qos1_tsoff_mqtt_PL.png",
+          "sha": "22229b1f9f388aff5f72a324bb9801df37e2704a",
+          "bytes": 919832
+        },
+        {
+          "path": "sensor.py",
+          "sha": "1034f8d685cb059d72f7e25e416c404d1a04ce9a",
+          "bytes": 6836
+        },
+        {
+          "path": "topology/README.md",
+          "sha": "3dc82b128a3e6d3ecd469d8701628016c527352a",
+          "bytes": 142
+        },
+        {
+          "path": "topology/Topo.py đã thêm att",
+          "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+          "bytes": 1
+        },
+        {
+          "path": "topology/firewall.sh",
+          "sha": "5a00c7f43d8d84c7924a332b5303af4e210050fd",
+          "bytes": 1190
+        },
+        {
+          "path": "topology/topo.py",
+          "sha": "df815963b5f7b5c71d1ef04384ad19b774e5c156",
+          "bytes": 2867
+        }
+      ]
+    },
+    {
+      "name": "integration/k3-coap-20261214",
+      "commit": "324e221eedea027926f26caacacb55387c6ccbe6",
+      "truncated": false,
+      "files": [
+        {
+          "path": ".github/workflows/coap-smoke.yml",
+          "sha": "78c975417ebef3052b7d18828f8fd094f1368e66",
+          "bytes": 654
+        },
+        {
+          "path": ".gitignore",
+          "sha": "6ff7378f20ee9570a320cf59ae0fe9c5b100e722",
+          "bytes": 4698
+        },
+        {
+          "path": "bang_doi_chieu_MQTT_QoS0.xlsx",
+          "sha": "954e6049304d0db417b72015279396c1bc6489fc",
+          "bytes": 15835
+        },
+        {
+          "path": "coap/AUDIT_LAN_RESULTS_2026-12-10.md",
+          "sha": "b24635f0055981768a3285a3267a177021489aa0",
+          "bytes": 6963
+        },
+        {
+          "path": "coap/GROUP11_FINAL_EVIDENCE_MATRIX_2026-12-13.md",
+          "sha": "ceaa2c2c71a00bde61ceb2f9edfe576b75aef4e7",
+          "bytes": 1795
+        },
+        {
+          "path": "coap/INTEGRATION_README.md",
+          "sha": "9c7aed0c24eb18f84b9a773db8125e6f83135ef6",
+          "bytes": 6219
+        },
+        {
+          "path": "coap/K7_FINAL_DECISION_2026-12-10.md",
+          "sha": "d7f00e1e453f8ab77933c2f8a51795374e061faf",
+          "bytes": 5196
+        },
+        {
+          "path": "coap/README_HIEP.md",
+          "sha": "7f1120ece572587d9bae45c2bb9127ab67ae7046",
+          "bytes": 2863
+        },
+        {
+          "path": "coap/REPORT_HIEP_TUAN_ANH_2026-12-13.md",
+          "sha": "6bc8c224275aba08f5306ae94765904c0290513b",
+          "bytes": 3524
+        },
+        {
+          "path": "coap/analysis/k7_state_phase_audit.csv",
+          "sha": "7a8437bb8d92cd2503c9d3b362cdf4a73a67f9c6",
+          "bytes": 1950
+        },
+        {
+          "path": "coap/analyze_k7_states.py",
+          "sha": "c6f5a9a5f06cc7532b0ed684fa9a8a2fb299e6b1",
+          "bytes": 4730
+        },
+        {
+          "path": "coap/coap_adapter.py",
+          "sha": "a317e9e2f369faf9f13a95f64d38189c0cee1ffa",
+          "bytes": 11444
+        },
+        {
+          "path": "coap/coap_lite.py",
+          "sha": "82c8cbcf8001fec819bc38b490e87affc7f17090",
+          "bytes": 3639
+        },
+        {
+          "path": "coap/coap_server.py",
+          "sha": "6bb661ad8e133462e667c4ea753bfacdae51cdd4",
+          "bytes": 4432
+        },
+        {
+          "path": "coap/export_state_csv.py",
+          "sha": "5fabea797a18149e8eb8f2597661ee3f524686b3",
+          "bytes": 1372
+        },
+        {
+          "path": "coap/fake_sensors.py",
+          "sha": "e68894e48956d9fc99c2aa9cf541cfd8239475ed",
+          "bytes": 1100
+        },
+        {
+          "path": "coap/k7_phases.py",
+          "sha": "f018f04f91acddca4a4c60a68c2e15ba21a75119",
+          "bytes": 1568
+        },
+        {
+          "path": "coap/lossy_proxy.py",
+          "sha": "207b7b99300e0e1c0a36d94ec2d927ae79cb9a52",
+          "bytes": 1620
+        },
+        {
+          "path": "coap/quick_stats.py",
+          "sha": "dba76389f5c04f0afb3c099c8972ccce1ea34b01",
+          "bytes": 2904
+        },
+        {
+          "path": "coap/run_coap_k3_suite.py",
+          "sha": "101111eb525d5d66828fdef2d6c53e37362291fa",
+          "bytes": 6629
+        },
+        {
+          "path": "coap/run_coap_mininet.py",
+          "sha": "0bfad6b75ed83dd7333fe1ef000aa0b5187e8083",
+          "bytes": 6219
+        },
+        {
+          "path": "coap/run_coap_suite.py",
+          "sha": "226a4ca7b979745af2287f04192c43572d91ff14",
+          "bytes": 6540
+        },
+        {
+          "path": "coap/tests/smoke_local.py",
+          "sha": "a8e41bb6369d879fea68e6532bb510c7de0047a3",
+          "bytes": 3653
+        },
+        {
+          "path": "coap/tuan_anh/raw/coap_packets_result.txt",
+          "sha": "4f7f55a96ae91b3fa4de93eaa8d0a419adc047c3",
+          "bytes": 689
+        },
+        {
+          "path": "coap/tuan_anh/raw/coap_sim (1).py",
+          "sha": "68920d54156c1f7de67e3204fe2dbf61844206e8",
+          "bytes": 11154
+        },
+        {
+          "path": "coap/tuan_anh/raw/coap_sim.py",
+          "sha": "099b5011a047730a87238fea1a0d743b5c6928dd",
+          "bytes": 10974
+        },
+        {
+          "path": "coap/tuan_anh/raw/dtls_result.txt",
+          "sha": "366be234deabe7a1fa4a77f184c5bf4e38be9233",
+          "bytes": 1938
+        },
+        {
+          "path": "coap/tuan_anh/raw/fig1_timeseries.csv",
+          "sha": "3f842885900330daefc25bab75176011d61fab9a",
+          "bytes": 3580
+        },
+        {
+          "path": "coap/tuan_anh/raw/fig2_tradeoff.csv",
+          "sha": "ce01a7c901a7889982c1db3ae8fa5ed03288ab69",
+          "bytes": 429
+        },
+        {
+          "path": "coap/tuan_anh/raw/fig3_beta.csv",
+          "sha": "88a424677d8c2d4bc7d7b717175837d0ebd2d16e",
+          "bytes": 470
+        },
+        {
+          "path": "coap/tuan_anh/raw/k7_figures_data.py",
+          "sha": "4413bb29352778ab3a804f3773700e1319f29ce6",
+          "bytes": 3121
+        },
+        {
+          "path": "coap/tuan_anh/raw/measure_coap.py",
+          "sha": "e66207efcca9ebfa5461b3ac0f485c776b42446f",
+          "bytes": 2759
+        },
+        {
+          "path": "coap/tuan_anh/raw/measure_dtls.py",
+          "sha": "2323bda78d8ace37b9876178869083f0c57db03a",
+          "bytes": 3891
+        },
+        {
+          "path": "http/analyze.py",
+          "sha": "4a80f8006489fba380a740d44e03f393cf1a8d0c",
+          "bytes": 12522
+        },
+        {
+          "path": "http/http_adapter.py",
+          "sha": "33701d7c674efbbc2abe0ab7aad2e9d0ca489f59",
+          "bytes": 10149
+        },
+        {
+          "path": "http/http_server.py",
+          "sha": "4b873553400b32f7779c3ee8244aa3057df7b58c",
+          "bytes": 6256
+        },
+        {
+          "path": "http/requirements_optional.txt",
+          "sha": "3cf9f815f6a9d58cbd9e8615879716fa3cce8be8",
+          "bytes": 16
+        },
+        {
+          "path": "http/run_one.py",
+          "sha": "269a9f99c73b619051e145c67f486d7ce5f66d53",
+          "bytes": 20157
+        },
+        {
+          "path": "k7_summary.csv",
+          "sha": "7da521321fe6ff2ee1ee2865d3c495f280652039",
+          "bytes": 18040
+        },
+        {
+          "path": "lan_mqtt_tls_toolkit.sh",
+          "sha": "ea37a088b4499c98f3902426a16898117ad3f95f",
+          "bytes": 23794
+        },
+        {
+          "path": "mqtt/A5_A6_AUDIT_REAL_RESULTS_2026-12-10.md",
+          "sha": "6d25bf1cee2c34321bf4c0662c52c3c5a937b8cc",
+          "bytes": 4504
+        },
+        {
+          "path": "mqtt/A7_DATA_INVENTORY_2026-12-03.md",
+          "sha": "ca9e3f4fe6f7dc56b0f571905a121e584c443d5c",
+          "bytes": 4140
+        },
+        {
+          "path": "mqtt/A8_MQTT_REPORT_DRAFT_2026-12-06.md",
+          "sha": "20fa65de51b5244e4702f49a10d8f3f0f6304c1c",
+          "bytes": 12874
+        },
+        {
+          "path": "mqtt/README.md",
+          "sha": "5bb2e82a71eebfce223eba02728d0a487d3632d0",
+          "bytes": 3004
+        },
+        {
+          "path": "mqtt/RUNBOOK_A3_A5.md",
+          "sha": "54058ab5a8c7651d0a065bbfb93a10c6f0eee3b2",
+          "bytes": 3982
+        },
+        {
+          "path": "mqtt/TEST_REPORT_2026-11-24.md",
+          "sha": "b391f99c458f4caf5ff938107a9d945af39aee42",
+          "bytes": 2424
+        },
+        {
+          "path": "mqtt/analyze_mqtt.py",
+          "sha": "bfe450448937a1f02512215b5b1d1ee3773812c1",
+          "bytes": 6100
+        },
+        {
+          "path": "mqtt/gui_ThanhLam/ca.crt",
+          "sha": "cf3cbba7fb7e4f9717ab6ad89f968050e09b6fff",
+          "bytes": 1115
+        },
+        {
+          "path": "mqtt/gui_ThanhLam/server.crt",
+          "sha": "c26124126b4e83b71ba16b9e6d5533f961dccb05",
+          "bytes": 1135
+        },
+        {
+          "path": "mqtt/gui_ThanhLam/server.key",
+          "sha": "d6ffb75c55ca1c83919ef468f8a9f1c0f9110d76",
+          "bytes": 1704
+        },
+        {
+          "path": "mqtt/gw_mqtt.py",
+          "sha": "30aef54ff1cfa827118915300a173e4b4b7ca800",
+          "bytes": 3938
+        },
+        {
+          "path": "mqtt/ket_qua_thuc_nghiem_mqtt_lan.zip",
+          "sha": "434bb04f25694d334e3aebdbc6afd65ebbc03660",
+          "bytes": 10425693
+        },
+        {
+          "path": "mqtt/mosq.conf",
+          "sha": "1f754beb156c83bd6594933d2ba0ac63531b60f5",
+          "bytes": 201
+        },
+        {
+          "path": "mqtt/requirements.txt",
+          "sha": "3d9a35fc0b1df650a51a681ae3aeac54b10d5611",
+          "bytes": 20
+        },
+        {
+          "path": "mqtt/run_mqtt_k1.py",
+          "sha": "47780eef455227bf2712938d6d45a23643abe0e5",
+          "bytes": 8793
+        },
+        {
+          "path": "mqtt/run_mqtt_k2.py",
+          "sha": "79771d27f32b8f3f58a5ee3aebcbf6a8e85bcf34",
+          "bytes": 9653
+        },
+        {
+          "path": "mqtt/srv_mqtt.py",
+          "sha": "0a0f98b6577ac5242a176536098dc57875d305e3",
+          "bytes": 3875
+        },
+        {
+          "path": "mqtt/tests/test_analyze_mqtt.py",
+          "sha": "70f50b75d8227ab02dcecc8df526ff996ac7cf22",
+          "bytes": 2097
+        },
+        {
+          "path": "mqtt/tests/test_mqtt.py",
+          "sha": "afd5ee4469f9684303f2d2df36078e3cd6d87c2c",
+          "bytes": 4900
+        },
+        {
+          "path": "netem,tbf.py",
+          "sha": "4886f5d02033729a8265423121f816b44a543fdd",
+          "bytes": 3351
+        },
+        {
+          "path": "qos0_tsoff_TCPorIP.png",
+          "sha": "f6085cc71670839af386e8f723f3c7476c515a87",
+          "bytes": 984540
+        },
+        {
+          "path": "qos0_tsoff_mqtt.png",
+          "sha": "e3b2c50896c9cc40dffe35d1d28ca27029d404dc",
+          "bytes": 917433
+        },
+        {
+          "path": "qos0_tson_TCPIP.png",
+          "sha": "0f97e28e356f0b017d33063009c5d9ac1b705fcb",
+          "bytes": 940390
+        },
+        {
+          "path": "qos0_tson_mqtt.png",
+          "sha": "2dada36d6050d9804cf1981126d54e67e955f00a",
+          "bytes": 678597
+        },
+        {
+          "path": "qos1_tsof_TCPIP_PB.png",
+          "sha": "f95e0b5b66e213c43a6d6425f4d600f0f170165e",
+          "bytes": 898188
+        },
+        {
+          "path": "qos1_tsoff_TCPIP_PL.png",
+          "sha": "2a32cc5a4ce801786094b9e3df1abdfe28d1b967",
+          "bytes": 944407
+        },
+        {
+          "path": "qos1_tsoff_mqtt_PB.png",
+          "sha": "309c4329c35a2c766cda7fd19ce9f2b5d35f7c88",
+          "bytes": 618970
+        },
+        {
+          "path": "qos1_tsoff_mqtt_PL.png",
+          "sha": "22229b1f9f388aff5f72a324bb9801df37e2704a",
+          "bytes": 919832
+        },
+        {
+          "path": "sensor.py",
+          "sha": "1034f8d685cb059d72f7e25e416c404d1a04ce9a",
+          "bytes": 6836
+        },
+        {
+          "path": "topology/README.md",
+          "sha": "3dc82b128a3e6d3ecd469d8701628016c527352a",
+          "bytes": 142
+        },
+        {
+          "path": "topology/Topo.py đã thêm att",
+          "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+          "bytes": 1
+        },
+        {
+          "path": "topology/firewall.sh",
+          "sha": "5a00c7f43d8d84c7924a332b5303af4e210050fd",
+          "bytes": 1190
+        },
+        {
+          "path": "topology/topo.py",
+          "sha": "df815963b5f7b5c71d1ef04384ad19b774e5c156",
+          "bytes": 2867
+        }
+      ]
+    },
+    {
+      "name": "integration/k3-mqtt-http-20261214",
+      "commit": "3d8ead2adb2d0070c9382b48ff0c39f9d6484170",
+      "truncated": false,
+      "files": [
+        {
+          "path": ".github/workflows/k3-mqtt-static.yml",
+          "sha": "524563988679bad754a8ca461bd929ceac5cbd24",
+          "bytes": 1129
+        },
+        {
+          "path": ".gitignore",
+          "sha": "6ff7378f20ee9570a320cf59ae0fe9c5b100e722",
+          "bytes": 4698
+        },
+        {
+          "path": "bang_doi_chieu_MQTT_QoS0.xlsx",
+          "sha": "954e6049304d0db417b72015279396c1bc6489fc",
+          "bytes": 15835
+        },
+        {
+          "path": "http/analyze.py",
+          "sha": "4a80f8006489fba380a740d44e03f393cf1a8d0c",
+          "bytes": 12522
+        },
+        {
+          "path": "http/http_adapter.py",
+          "sha": "f26424c29d3ee25b8dd61e5502d65591d2a3b2e3",
+          "bytes": 18446
+        },
+        {
+          "path": "http/http_adapter_1.py",
+          "sha": "758c70d9e022b5b5850c4da907423f6c3eaddb71",
+          "bytes": 14549
+        },
+        {
+          "path": "http/http_adapter_2.py",
+          "sha": "f26424c29d3ee25b8dd61e5502d65591d2a3b2e3",
+          "bytes": 18446
+        },
+        {
+          "path": "http/http_server.py",
+          "sha": "4b873553400b32f7779c3ee8244aa3057df7b58c",
+          "bytes": 6256
+        },
+        {
+          "path": "http/requirements_optional.txt",
+          "sha": "3cf9f815f6a9d58cbd9e8615879716fa3cce8be8",
+          "bytes": 16
+        },
+        {
+          "path": "http/run_http_k3_suite.py",
+          "sha": "21d0fdcbecfd54f25e31c5a4b2fd4df19b1e50c2",
+          "bytes": 9755
+        },
+        {
+          "path": "http/run_http_suite.py",
+          "sha": "1b7ae1e1f7242ae5b6ef519eb73f23427a76ebbd",
+          "bytes": 9923
+        },
+        {
+          "path": "http/run_one.py",
+          "sha": "187d48d70340fb79422fd5e5cc538a303a85ad06",
+          "bytes": 22478
+        },
+        {
+          "path": "http/run_one_k3.py",
+          "sha": "1d9439c3b91c9a6db8848e03b1d5697d9d6db2a8",
+          "bytes": 22814
+        },
+        {
+          "path": "http/tests/test_parallel_adapter.py",
+          "sha": "c47c3447cfc0483894f03a4050af1f564122b767",
+          "bytes": 3627
+        },
+        {
+          "path": "k7_summary.csv",
+          "sha": "7da521321fe6ff2ee1ee2865d3c495f280652039",
+          "bytes": 18040
+        },
+        {
+          "path": "lan_mqtt_tls_toolkit.sh",
+          "sha": "ea37a088b4499c98f3902426a16898117ad3f95f",
+          "bytes": 23794
+        },
+        {
+          "path": "mqtt/A5_A6_AUDIT_REAL_RESULTS_2026-12-10.md",
+          "sha": "6d25bf1cee2c34321bf4c0662c52c3c5a937b8cc",
+          "bytes": 4504
+        },
+        {
+          "path": "mqtt/A7_DATA_INVENTORY_2026-12-03.md",
+          "sha": "ca9e3f4fe6f7dc56b0f571905a121e584c443d5c",
+          "bytes": 4140
+        },
+        {
+          "path": "mqtt/A8_MQTT_REPORT_DRAFT_2026-12-06.md",
+          "sha": "20fa65de51b5244e4702f49a10d8f3f0f6304c1c",
+          "bytes": 12874
+        },
+        {
+          "path": "mqtt/README.md",
+          "sha": "5bb2e82a71eebfce223eba02728d0a487d3632d0",
+          "bytes": 3004
+        },
+        {
+          "path": "mqtt/RUNBOOK_A3_A5.md",
+          "sha": "54058ab5a8c7651d0a065bbfb93a10c6f0eee3b2",
+          "bytes": 3982
+        },
+        {
+          "path": "mqtt/TEST_REPORT_2026-11-24.md",
+          "sha": "b391f99c458f4caf5ff938107a9d945af39aee42",
+          "bytes": 2424
+        },
+        {
+          "path": "mqtt/analyze_mqtt.py",
+          "sha": "bfe450448937a1f02512215b5b1d1ee3773812c1",
+          "bytes": 6100
+        },
+        {
+          "path": "mqtt/gui_ThanhLam/ca.crt",
+          "sha": "cf3cbba7fb7e4f9717ab6ad89f968050e09b6fff",
+          "bytes": 1115
+        },
+        {
+          "path": "mqtt/gui_ThanhLam/server.crt",
+          "sha": "c26124126b4e83b71ba16b9e6d5533f961dccb05",
+          "bytes": 1135
+        },
+        {
+          "path": "mqtt/gui_ThanhLam/server.key",
+          "sha": "d6ffb75c55ca1c83919ef468f8a9f1c0f9110d76",
+          "bytes": 1704
+        },
+        {
+          "path": "mqtt/gw_mqtt.py",
+          "sha": "30aef54ff1cfa827118915300a173e4b4b7ca800",
+          "bytes": 3938
+        },
+        {
+          "path": "mqtt/ket_qua_K9b_baseline_lan.zip",
+          "sha": "ce723dfe5e3ac2413ce66a3240c0ae8b95512f05",
+          "bytes": 8089
+        },
+        {
+          "path": "mqtt/ket_qua_k6_loopback_va_k9a_lan.zip",
+          "sha": "5b137e06826596bd0f213eb3e2af0ea13b9858f6",
+          "bytes": 59268
+        },
+        {
+          "path": "mqtt/ket_qua_mqtt_K6_lan.zip",
+          "sha": "c9bcba10dd0ae622c44da010c67cbe36d7cacf1a",
+          "bytes": 338747
+        },
+        {
+          "path": "mqtt/ket_qua_thuc_nghiem_mqtt_lan.zip",
+          "sha": "434bb04f25694d334e3aebdbc6afd65ebbc03660",
+          "bytes": 10425693
+        },
+        {
+          "path": "mqtt/mosq.conf",
+          "sha": "1f754beb156c83bd6594933d2ba0ac63531b60f5",
+          "bytes": 201
+        },
+        {
+          "path": "mqtt/requirements.txt",
+          "sha": "3d9a35fc0b1df650a51a681ae3aeac54b10d5611",
+          "bytes": 20
+        },
+        {
+          "path": "mqtt/run_mqtt_k1.py",
+          "sha": "47780eef455227bf2712938d6d45a23643abe0e5",
+          "bytes": 8793
+        },
+        {
+          "path": "mqtt/run_mqtt_k2.py",
+          "sha": "79771d27f32b8f3f58a5ee3aebcbf6a8e85bcf34",
+          "bytes": 9653
+        },
+        {
+          "path": "mqtt/run_mqtt_k3.py",
+          "sha": "eae5af3ef170653c2527dd7322d9513aa371782c",
+          "bytes": 12571
+        },
+        {
+          "path": "mqtt/srv_mqtt.py",
+          "sha": "0a0f98b6577ac5242a176536098dc57875d305e3",
+          "bytes": 3875
+        },
+        {
+          "path": "mqtt/tests/test_analyze_mqtt.py",
+          "sha": "70f50b75d8227ab02dcecc8df526ff996ac7cf22",
+          "bytes": 2097
+        },
+        {
+          "path": "mqtt/tests/test_mqtt.py",
+          "sha": "afd5ee4469f9684303f2d2df36078e3cd6d87c2c",
+          "bytes": 4900
+        },
+        {
+          "path": "netem,tbf.py",
+          "sha": "4886f5d02033729a8265423121f816b44a543fdd",
+          "bytes": 3351
+        },
+        {
+          "path": "qos0_tsoff_TCPorIP.png",
+          "sha": "f6085cc71670839af386e8f723f3c7476c515a87",
+          "bytes": 984540
+        },
+        {
+          "path": "qos0_tsoff_mqtt.png",
+          "sha": "e3b2c50896c9cc40dffe35d1d28ca27029d404dc",
+          "bytes": 917433
+        },
+        {
+          "path": "qos0_tson_TCPIP.png",
+          "sha": "0f97e28e356f0b017d33063009c5d9ac1b705fcb",
+          "bytes": 940390
+        },
+        {
+          "path": "qos0_tson_mqtt.png",
+          "sha": "2dada36d6050d9804cf1981126d54e67e955f00a",
+          "bytes": 678597
+        },
+        {
+          "path": "qos1_tsof_TCPIP_PB.png",
+          "sha": "f95e0b5b66e213c43a6d6425f4d600f0f170165e",
+          "bytes": 898188
+        },
+        {
+          "path": "qos1_tsoff_TCPIP_PL.png",
+          "sha": "2a32cc5a4ce801786094b9e3df1abdfe28d1b967",
+          "bytes": 944407
+        },
+        {
+          "path": "qos1_tsoff_mqtt_PB.png",
+          "sha": "309c4329c35a2c766cda7fd19ce9f2b5d35f7c88",
+          "bytes": 618970
+        },
+        {
+          "path": "qos1_tsoff_mqtt_PL.png",
+          "sha": "22229b1f9f388aff5f72a324bb9801df37e2704a",
+          "bytes": 919832
+        },
+        {
+          "path": "results/http_smoke_v3.zip",
+          "sha": "4deb07f736175f3f184137b644f30aa73135b660",
+          "bytes": 35276111
+        },
+        {
+          "path": "sensor.py",
+          "sha": "1034f8d685cb059d72f7e25e416c404d1a04ce9a",
+          "bytes": 6836
+        },
+        {
+          "path": "topology/README.md",
+          "sha": "3dc82b128a3e6d3ecd469d8701628016c527352a",
+          "bytes": 142
+        },
+        {
+          "path": "topology/Topo.py đã thêm att",
+          "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+          "bytes": 1
+        },
+        {
+          "path": "topology/firewall.sh",
+          "sha": "5a00c7f43d8d84c7924a332b5303af4e210050fd",
+          "bytes": 1190
+        },
+        {
+          "path": "topology/topo.py",
+          "sha": "df815963b5f7b5c71d1ef04384ad19b774e5c156",
+          "bytes": 2867
+        }
+      ]
+    },
+    {
+      "name": "integration/k6-k9b-lan-20261213",
+      "commit": "6bb985e94efbd4daea4793068a0e1cd16d2cf4d1",
+      "truncated": false,
+      "files": [
+        {
+          "path": ".github/workflows/k6-k9b-static.yml",
+          "sha": "3f0eedc25a3bd6fd81e7792d3cb4b42fc889dbfa",
+          "bytes": 1094
+        },
+        {
+          "path": ".gitignore",
+          "sha": "6ff7378f20ee9570a320cf59ae0fe9c5b100e722",
+          "bytes": 4698
+        },
+        {
+          "path": "bang_doi_chieu_MQTT_QoS0.xlsx",
+          "sha": "954e6049304d0db417b72015279396c1bc6489fc",
+          "bytes": 15835
+        },
+        {
+          "path": "http/analyze.py",
+          "sha": "4a80f8006489fba380a740d44e03f393cf1a8d0c",
+          "bytes": 12522
+        },
+        {
+          "path": "http/http_adapter.py",
+          "sha": "f26424c29d3ee25b8dd61e5502d65591d2a3b2e3",
+          "bytes": 18446
+        },
+        {
+          "path": "http/http_adapter_1.py",
+          "sha": "758c70d9e022b5b5850c4da907423f6c3eaddb71",
+          "bytes": 14549
+        },
+        {
+          "path": "http/http_adapter_2.py",
+          "sha": "f26424c29d3ee25b8dd61e5502d65591d2a3b2e3",
+          "bytes": 18446
+        },
+        {
+          "path": "http/http_server.py",
+          "sha": "4b873553400b32f7779c3ee8244aa3057df7b58c",
+          "bytes": 6256
+        },
+        {
+          "path": "http/requirements_optional.txt",
+          "sha": "3cf9f815f6a9d58cbd9e8615879716fa3cce8be8",
+          "bytes": 16
+        },
+        {
+          "path": "http/run_http_suite.py",
+          "sha": "1b7ae1e1f7242ae5b6ef519eb73f23427a76ebbd",
+          "bytes": 9923
+        },
+        {
+          "path": "http/run_one.py",
+          "sha": "187d48d70340fb79422fd5e5cc538a303a85ad06",
+          "bytes": 22478
+        },
+        {
+          "path": "http/tests/test_parallel_adapter.py",
+          "sha": "c47c3447cfc0483894f03a4050af1f564122b767",
+          "bytes": 3627
+        },
+        {
+          "path": "k7_summary.csv",
+          "sha": "7da521321fe6ff2ee1ee2865d3c495f280652039",
+          "bytes": 18040
+        },
+        {
+          "path": "lan_mqtt_tls_toolkit.sh",
+          "sha": "ea37a088b4499c98f3902426a16898117ad3f95f",
+          "bytes": 23794
+        },
+        {
+          "path": "mqtt/A5_A6_AUDIT_REAL_RESULTS_2026-12-10.md",
+          "sha": "6d25bf1cee2c34321bf4c0662c52c3c5a937b8cc",
+          "bytes": 4504
+        },
+        {
+          "path": "mqtt/A7_DATA_INVENTORY_2026-12-03.md",
+          "sha": "ca9e3f4fe6f7dc56b0f571905a121e584c443d5c",
+          "bytes": 4140
+        },
+        {
+          "path": "mqtt/A8_MQTT_REPORT_DRAFT_2026-12-06.md",
+          "sha": "20fa65de51b5244e4702f49a10d8f3f0f6304c1c",
+          "bytes": 12874
+        },
+        {
+          "path": "mqtt/K6_K9B_LAN_AUDIT_2026-12-13.md",
+          "sha": "a36e416cb25106184e9795c8e747d911d8c1b1e9",
+          "bytes": 2886
+        },
+        {
+          "path": "mqtt/K6_K9B_LAN_RUNBOOK_2026-12-13.md",
+          "sha": "d3114135234224931d5036d436cfba930e19b9bf",
+          "bytes": 3924
+        },
+        {
+          "path": "mqtt/README.md",
+          "sha": "5bb2e82a71eebfce223eba02728d0a487d3632d0",
+          "bytes": 3004
+        },
+        {
+          "path": "mqtt/RUNBOOK_A3_A5.md",
+          "sha": "54058ab5a8c7651d0a065bbfb93a10c6f0eee3b2",
+          "bytes": 3982
+        },
+        {
+          "path": "mqtt/TEST_REPORT_2026-11-24.md",
+          "sha": "b391f99c458f4caf5ff938107a9d945af39aee42",
+          "bytes": 2424
+        },
+        {
+          "path": "mqtt/analyze_mqtt.py",
+          "sha": "bfe450448937a1f02512215b5b1d1ee3773812c1",
+          "bytes": 6100
+        },
+        {
+          "path": "mqtt/gui_ThanhLam/ca.crt",
+          "sha": "cf3cbba7fb7e4f9717ab6ad89f968050e09b6fff",
+          "bytes": 1115
+        },
+        {
+          "path": "mqtt/gui_ThanhLam/server.crt",
+          "sha": "c26124126b4e83b71ba16b9e6d5533f961dccb05",
+          "bytes": 1135
+        },
+        {
+          "path": "mqtt/gui_ThanhLam/server.key",
+          "sha": "d6ffb75c55ca1c83919ef468f8a9f1c0f9110d76",
+          "bytes": 1704
+        },
+        {
+          "path": "mqtt/gw_mqtt.py",
+          "sha": "30aef54ff1cfa827118915300a173e4b4b7ca800",
+          "bytes": 3938
+        },
+        {
+          "path": "mqtt/ket_qua_k6_loopback_va_k9a_lan.zip",
+          "sha": "5b137e06826596bd0f213eb3e2af0ea13b9858f6",
+          "bytes": 59268
+        },
+        {
+          "path": "mqtt/ket_qua_thuc_nghiem_mqtt_lan.zip",
+          "sha": "434bb04f25694d334e3aebdbc6afd65ebbc03660",
+          "bytes": 10425693
+        },
+        {
+          "path": "mqtt/make_k6_lab_certs.sh",
+          "sha": "2c5912594e0cca88813831c215400870ba9405c9",
+          "bytes": 1215
+        },
+        {
+          "path": "mqtt/mosq.conf",
+          "sha": "1f754beb156c83bd6594933d2ba0ac63531b60f5",
+          "bytes": 201
+        },
+        {
+          "path": "mqtt/requirements.txt",
+          "sha": "3d9a35fc0b1df650a51a681ae3aeac54b10d5611",
+          "bytes": 20
+        },
+        {
+          "path": "mqtt/run_k6_mininet.py",
+          "sha": "06dffbee2a2c70fc7e6adc46d57aa942ffb23dbe",
+          "bytes": 11009
+        },
+        {
+          "path": "mqtt/run_k9b_firewall_baseline.py",
+          "sha": "3e5b9a523bcd5d46b1951189d9b44eefd7de071d",
+          "bytes": 4954
+        },
+        {
+          "path": "mqtt/run_mqtt_k1.py",
+          "sha": "47780eef455227bf2712938d6d45a23643abe0e5",
+          "bytes": 8793
+        },
+        {
+          "path": "mqtt/run_mqtt_k2.py",
+          "sha": "79771d27f32b8f3f58a5ee3aebcbf6a8e85bcf34",
+          "bytes": 9653
+        },
+        {
+          "path": "mqtt/srv_mqtt.py",
+          "sha": "0a0f98b6577ac5242a176536098dc57875d305e3",
+          "bytes": 3875
+        },
+        {
+          "path": "mqtt/tests/test_analyze_mqtt.py",
+          "sha": "70f50b75d8227ab02dcecc8df526ff996ac7cf22",
+          "bytes": 2097
+        },
+        {
+          "path": "mqtt/tests/test_mqtt.py",
+          "sha": "afd5ee4469f9684303f2d2df36078e3cd6d87c2c",
+          "bytes": 4900
+        },
+        {
+          "path": "netem,tbf.py",
+          "sha": "4886f5d02033729a8265423121f816b44a543fdd",
+          "bytes": 3351
+        },
+        {
+          "path": "qos0_tsoff_TCPorIP.png",
+          "sha": "f6085cc71670839af386e8f723f3c7476c515a87",
+          "bytes": 984540
+        },
+        {
+          "path": "qos0_tsoff_mqtt.png",
+          "sha": "e3b2c50896c9cc40dffe35d1d28ca27029d404dc",
+          "bytes": 917433
+        },
+        {
+          "path": "qos0_tson_TCPIP.png",
+          "sha": "0f97e28e356f0b017d33063009c5d9ac1b705fcb",
+          "bytes": 940390
+        },
+        {
+          "path": "qos0_tson_mqtt.png",
+          "sha": "2dada36d6050d9804cf1981126d54e67e955f00a",
+          "bytes": 678597
+        },
+        {
+          "path": "qos1_tsof_TCPIP_PB.png",
+          "sha": "f95e0b5b66e213c43a6d6425f4d600f0f170165e",
+          "bytes": 898188
+        },
+        {
+          "path": "qos1_tsoff_TCPIP_PL.png",
+          "sha": "2a32cc5a4ce801786094b9e3df1abdfe28d1b967",
+          "bytes": 944407
+        },
+        {
+          "path": "qos1_tsoff_mqtt_PB.png",
+          "sha": "309c4329c35a2c766cda7fd19ce9f2b5d35f7c88",
+          "bytes": 618970
+        },
+        {
+          "path": "qos1_tsoff_mqtt_PL.png",
+          "sha": "22229b1f9f388aff5f72a324bb9801df37e2704a",
+          "bytes": 919832
+        },
+        {
+          "path": "results/http_smoke_v3.zip",
+          "sha": "4deb07f736175f3f184137b644f30aa73135b660",
+          "bytes": 35276111
+        },
+        {
+          "path": "sensor.py",
+          "sha": "1034f8d685cb059d72f7e25e416c404d1a04ce9a",
+          "bytes": 6836
+        },
+        {
+          "path": "topology/README.md",
+          "sha": "3dc82b128a3e6d3ecd469d8701628016c527352a",
+          "bytes": 142
+        },
+        {
+          "path": "topology/Topo.py đã thêm att",
+          "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+          "bytes": 1
+        },
+        {
+          "path": "topology/firewall.sh",
+          "sha": "5a00c7f43d8d84c7924a332b5303af4e210050fd",
+          "bytes": 1190
+        },
+        {
+          "path": "topology/topo.py",
+          "sha": "df815963b5f7b5c71d1ef04384ad19b774e5c156",
+          "bytes": 2867
+        }
+      ]
+    }
+  ]
+}
