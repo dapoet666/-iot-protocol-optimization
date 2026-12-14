@@ -1,0 +1,32 @@
+name: K3 MQTT static checks
+on:
+  push:
+    branches: [integration/k3-mqtt-http-20261214]
+  workflow_dispatch:
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m py_compile mqtt/run_mqtt_k3.py mqtt/gw_mqtt.py mqtt/srv_mqtt.py sensor.py
+      - run: python mqtt/run_mqtt_k3.py --help
+      - name: Offline helper checks
+        run: |
+          python - <<'PY'
+          import sys, tempfile
+          from pathlib import Path
+          sys.path.insert(0, 'mqtt')
+          from run_mqtt_k3 import wait_ready, read_csv, has_text, stop
+          wait_ready(lambda: True, 'ready', timeout=1)
+          with tempfile.TemporaryDirectory() as d:
+              p=Path(d)/'sample.csv'
+              assert read_csv(p)==[]
+              p.write_text('sensor_id,seq\n1,2\n')
+              assert read_csv(p)==[{'sensor_id':'1','seq':'2'}]
+              assert has_text(p,'sensor_id')
+          stop(None)
+          print('Offline checks passed; no Mininet experiments performed.')
+          PY
