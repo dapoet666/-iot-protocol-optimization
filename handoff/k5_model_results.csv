@@ -1,0 +1,4 @@
+source_type,batch_k,samples,payload_bytes_per_sample,assumed_header_bytes_per_batch,sample_interval_s,batches,modeled_total_bytes,modeled_bytes_per_sample,modeled_saving_percent,modeled_mean_batch_wait_s,modeled_max_batch_wait_s
+analytical_model_not_measured,1,100,10,51,1,100,6100,61.0,0.0,0.0,0
+analytical_model_not_measured,5,100,10,51,1,20,2020,20.2,66.885246,2.0,4
+analytical_model_not_measured,20,100,10,51,1,5,1255,12.55,79.42623,9.5,19
