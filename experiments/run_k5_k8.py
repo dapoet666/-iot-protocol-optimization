@@ -11,6 +11,7 @@ import argparse
 import csv
 import json
 import os
+import re
 import shutil
 import signal
 import statistics
@@ -119,6 +120,10 @@ def audit(folder, meta):
         raise ValueError("No received sample within observation window")
     delays = sorted((ts - sent[key])/1e6 for key, ts in received.items())
     count, wire = pcap_totals(folder / "wan.pcap")
+    capture_log = (folder / "capture.log").read_text(errors="replace")
+    dropped = re.search(r"(\d+) packets? dropped by kernel", capture_log)
+    if dropped is None or int(dropped.group(1)) != 0:
+        raise ValueError("Capture drop count missing or nonzero; inspect capture.log")
     result = dict(scenario=meta["scenario"], protocol=meta["protocol"], mode=meta["mode"],
                   batch_k=meta["batch_k"], sent=len(sent), received_by_cutoff=len(received),
                   delivery_pct=100*len(received)/len(sent),
@@ -151,6 +156,7 @@ def audit(folder, meta):
                       actual_mean_batch_size=len(keys)/len(mids),
                       actual_batch_size_counts=sizes,
                       gateway_wait_mean_ms=statistics.mean(waits),
+                      capture_frames_minus_batch_messages=count-len(mids),
                       wire_bytes_per_sent_sample=wire/len(sent),
                       wire_bytes_per_received_sample=wire/len(received))
     else:
@@ -207,10 +213,12 @@ def experiment(folder, scenario, proto, mode, k):
                 raise RuntimeError(f"qdisc failed {iface}: {result}")
             snap=node.cmd(f"tc -s qdisc show dev {iface}")
             (folder/f"qdisc_{label}_{iface}.txt").write_text(snap)
-            if "netem" not in snap or "10ms" not in snap:
+            if "netem" not in snap or "10ms" not in snap or "10mbit" not in snap.lower():
                 raise RuntimeError(f"unexpected qdisc on {iface}: {snap}")
             if loss == 100 and "loss 100%" not in snap:
                 raise RuntimeError(f"blackout not verified on {iface}: {snap}")
+            if loss == 0 and "loss 100%" in snap:
+                raise RuntimeError(f"blackout not cleared on {iface}: {snap}")
     try:
         net=Mininet(topo=IoTWanTopo(n_sensors=N),controller=None,autoSetMacs=True)
         net.start()
