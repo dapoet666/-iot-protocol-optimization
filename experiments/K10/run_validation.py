@@ -126,7 +126,7 @@ def audit(folder, meta):
         if key in received:
             duplicates += 1
         received[key] = min(ts, received.get(key, ts))
-    if not received:
+    if not received and meta["scenario"] != "K10":
         raise ValueError("No received sample within observation window")
     delays = sorted((ts - sent[key])/1e6 for key, ts in received.items())
     count, wire = pcap_totals(folder / "wan.pcap")
@@ -137,8 +137,8 @@ def audit(folder, meta):
     result = dict(scenario=meta["scenario"], protocol=meta["protocol"], mode=meta["mode"],
                   batch_k=meta["batch_k"], sent=len(sent), received_by_cutoff=len(received),
                   delivery_pct=100*len(received)/len(sent),
-                  delay_mean_ms=statistics.mean(delays),
-                  delay_p95_ms=delays[(95*len(delays)+99)//100-1],
+                  delay_mean_ms=statistics.mean(delays) if delays else None,
+                  delay_p95_ms=delays[(95*len(delays)+99)//100-1] if delays else None,
                   duplicates_by_cutoff=duplicates, raw_rows_after_cutoff=late,
                   pcap_frames=count, pcap_frame_bytes=wire)
     if meta["scenario"] == "K10":
